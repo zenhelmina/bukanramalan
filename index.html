@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bukan Ramalan · Life Blueprint Zi Wei Dou Shu</title>
+<meta name="description" content="Peta diri dari tanggal & jam lahirmu. Chart Zi Wei Dou Shu dihitung pakai solar time kota lahir, plus ebook pribadi Life Blueprint.">
+<meta property="og:title" content="Life Blueprint · Bukan Ramalan">
+<meta property="og:description" content="Ebook pribadi dari chart Zi Wei Dou Shu kamu sendiri. Bukan ramalan, tapi peta diri.">
+<meta property="og:image" content="gambar/ebook.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400;500;600&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #101630; --navy-2: #18204a; --emas: #D6B26A; --emas-muda: #ecd9ad; --krem: #F6EFE2; --kertas: #FBF7EF;
+    --tinta: #1d1a16; --pudar: #6a6152; --garis: #e4d8c4; --merah: #9B2B1F;
+    --serif: 'Playfair Display', Georgia, serif; --sans: 'Poppins', system-ui, sans-serif; --han: 'Noto Serif SC', 'Songti SC', serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--sans); font-weight: 300; color: var(--tinta); background: var(--kertas); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; }
+  .han { font-family: var(--han); }
+  .isi { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .kecil-atas { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--emas); font-weight: 500; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.2; margin: 0; }
+  h2 { font-size: clamp(28px, 4.2vw, 40px); }
+  .garis-emas { width: 48px; height: 1px; background: var(--emas); margin: 16px 0; }
+  .tengah { text-align: center; } .tengah .garis-emas { margin: 16px auto; }
+  .tombol { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 500 15px var(--sans); text-decoration: none;
+    padding: 14px 26px; border-radius: 999px; min-height: 48px; transition: transform .15s, background .15s; }
+  .tombol:hover { transform: translateY(-1px); }
+  .tombol.emas { background: var(--emas); color: var(--navy); }
+  .tombol.emas:hover { background: var(--emas-muda); }
+  .tombol.garis { border: 1px solid rgba(214,178,106,.6); color: var(--emas); }
+  .tombol.gelap { background: var(--navy); color: #fff; }
+  .tombol[aria-disabled=true] { opacity: .55; pointer-events: none; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(16,22,48,.92); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(214,178,106,.18); }
+  nav .isi { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { font-family: var(--serif); color: #fff; text-decoration: none; font-size: 18px; letter-spacing: .02em; }
+  .logo span { color: var(--emas); }
+  nav .tombol { padding: 9px 18px; min-height: 38px; font-size: 14px; }
+
+  /* hero */
+  .hero { background: radial-gradient(ellipse at 70% 30%, #1f2a5c 0%, var(--navy) 60%); color: #fff; overflow: hidden; }
+  .hero .isi { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; padding-top: 64px; padding-bottom: 72px; }
+  .hero h1 { font-size: clamp(38px, 6vw, 60px); margin-top: 14px; }
+  .hero h1 em { color: var(--emas); font-style: normal; }
+  .hero p.lead { color: rgba(255,255,255,.78); font-size: 17px; max-width: 470px; margin: 18px 0 28px; }
+  .hero .aksi { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero .catat { margin-top: 18px; font-size: 13px; color: rgba(255,255,255,.55); }
+  .sampul { border-radius: 18px; box-shadow: 0 30px 80px -20px rgba(0,0,0,.6); transform: rotate(1.5deg); }
+
+  /* pita */
+  .pita { background: var(--navy-2); color: var(--emas-muda); border-top: 1px solid rgba(214,178,106,.15); }
+  .pita .isi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding-top: 18px; padding-bottom: 18px; font-size: 13px; text-align: center; }
+  .pita b { display: block; font-family: var(--serif); font-weight: 500; font-size: 20px; color: #fff; }
+
+  section { padding: 88px 0; }
+  .krem { background: var(--krem); }
+
+  /* kenapa */
+  .dua { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .kutip { font-family: var(--serif); font-size: clamp(22px, 3vw, 28px); line-height: 1.4; color: var(--navy); }
+  .kutip .han { display: block; font-size: 15px; color: var(--merah); margin-top: 14px; letter-spacing: .1em; }
+  .solar { background: #fff; border: 1px solid var(--garis); border-radius: 18px; padding: 26px; }
+  .solar .baris { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-bottom: 1px dashed var(--garis); }
+  .solar .baris:last-of-type { border-bottom: 0; }
+  .solar .jam { font-family: var(--serif); font-size: 28px; color: var(--navy); }
+  .solar .jam.emas { color: var(--merah); }
+  .solar small { color: var(--pudar); font-size: 13px; }
+
+  /* isi ebook */
+  .grid-isi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 44px; }
+  .kartu-isi { background: #fff; border: 1px solid var(--garis); border-radius: 16px; padding: 22px; }
+  .kartu-isi .no { font-family: var(--serif); color: var(--emas); font-size: 15px; }
+  .kartu-isi h3 { font-size: 19px; margin: 8px 0 6px; color: var(--navy); }
+  .kartu-isi p { margin: 0; font-size: 14px; color: var(--pudar); }
+  .halaman { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 40px; }
+  .halaman img { border-radius: 6px; box-shadow: 0 14px 30px -14px rgba(40,30,10,.45); }
+  .halaman figcaption { font-size: 12px; color: var(--pudar); text-align: center; margin-top: 8px; }
+  .halaman figure { margin: 0; }
+
+  /* langkah */
+  .langkah { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; counter-reset: l; }
+  .langkah div { position: relative; padding: 26px 22px 22px; border-radius: 16px; background: var(--navy); color: rgba(255,255,255,.78); font-size: 14px; }
+  .langkah div::before { counter-increment: l; content: counter(l); font-family: var(--serif); font-size: 40px; color: var(--emas); display: block; line-height: 1; margin-bottom: 10px; }
+  .langkah h3 { color: #fff; font-size: 19px; margin-bottom: 6px; }
+
+  /* harga */
+  .harga { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 18px; margin-top: 44px; align-items: stretch; }
+  .paket { background: #fff; border: 1px solid var(--garis); border-radius: 20px; padding: 28px 24px; display: flex; flex-direction: column; }
+  .paket.utama { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: 0 24px 60px -24px rgba(16,22,48,.55); }
+  .paket .label { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--emas); font-weight: 500; }
+  .paket h3 { font-size: 24px; margin: 8px 0 4px; }
+  .paket .rp { font-family: var(--serif); font-size: 36px; margin: 12px 0 4px; }
+  .paket .rp small { font-family: var(--sans); font-size: 14px; opacity: .65; }
+  .paket ul { list-style: none; padding: 0; margin: 16px 0 24px; font-size: 14px; flex: 1; }
+  .paket li { padding: 7px 0 7px 26px; position: relative; }
+  .paket li::before { content: ''; position: absolute; left: 2px; top: 13px; width: 12px; height: 7px; border-left: 1.5px solid var(--emas); border-bottom: 1.5px solid var(--emas); transform: rotate(-45deg); }
+  .paket.utama li { color: rgba(255,255,255,.85); }
+  .paket .tombol { width: 100%; }
+  .addon { margin-top: 22px; background: #fff; border: 1px dashed var(--emas); border-radius: 16px; padding: 18px 22px; font-size: 14px; color: var(--pudar); }
+  .addon b { color: var(--navy); font-weight: 500; }
+  .harga.dua-kolom { grid-template-columns: 1fr 1fr; max-width: 760px; margin-left: auto; margin-right: auto; margin-top: 32px; }
+  @media (max-width: 880px) { .harga.dua-kolom { grid-template-columns: 1fr; } }
+
+  /* 中文 */
+  .zh { background: linear-gradient(180deg, #2c241b, #3a3026); color: #f1e6d0; }
+  .zh .dua { grid-template-columns: 1fr 1.1fr; }
+  .zh h2 { color: #fff; }
+  .zh h2 .han { color: var(--emas); }
+  .zh p { color: rgba(241,230,208,.8); }
+  .tumpuk { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .tumpuk img { border-radius: 6px; box-shadow: 0 16px 30px -14px rgba(0,0,0,.6); }
+
+  /* faq */
+  details { border-bottom: 1px solid var(--garis); padding: 18px 0; }
+  summary { cursor: pointer; font-family: var(--serif); font-size: 19px; color: var(--navy); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--emas); font-family: var(--sans); font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: '–'; }
+  details p { margin: 10px 0 0; color: var(--pudar); font-size: 15px; max-width: 760px; }
+  .faq { max-width: 820px; margin: 36px auto 0; }
+
+  /* penutup */
+  .penutup { background: var(--navy); color: #fff; text-align: center; }
+  .penutup p { color: rgba(255,255,255,.7); max-width: 520px; margin: 14px auto 28px; }
+  footer { background: #0b1024; color: rgba(255,255,255,.55); font-size: 13px; padding: 36px 0; }
+  footer .isi { display: flex; flex-wrap: wrap; gap: 18px 28px; justify-content: space-between; }
+  footer nav { all: unset; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  footer a { text-decoration: none; } footer a:hover { color: var(--emas); }
+
+  @media (max-width: 880px) {
+    .hero .isi, .dua, .zh .dua { grid-template-columns: 1fr; }
+    .hero .isi { padding-top: 40px; gap: 32px; }
+    .grid-isi { grid-template-columns: 1fr 1fr; }
+    .harga { grid-template-columns: 1fr; }
+    .paket.utama { order: -1; }
+    .halaman { grid-template-columns: repeat(3, 1fr); } .halaman figure:nth-child(n+4) { display: none; }
+    .langkah { grid-template-columns: 1fr; }
+    .pita .isi { grid-template-columns: 1fr 1fr; }
+    section { padding: 64px 0; }
+  }
+  @media (max-width: 480px) { .grid-isi { grid-template-columns: 1fr; } nav .tombol { display: none; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<nav><div class="isi">
+  <a class="logo" href="#">Bukan <span>Ramalan</span></a>
+  <a class="tombol emas" href="#harga">Pesan</a>
+</div></nav>
+
+<header class="hero">
+  <div class="isi">
+    <div>
+      <div class="kecil-atas">Zi Wei Dou Shu · <span class="han">紫微斗數</span></div>
+      <h1>Peta diri dari <em>tanggal & jam lahirmu</em></h1>
+      <p class="lead">Life Blueprint adalah ebook pribadi yang disusun dari chart Zi Wei Dou Shu kamu sendiri. Bukan ramalan, bukan penentu nasib. Panduan buat kenal diri dan jalanin hidup sebaik-baiknya.</p>
+      <div class="aksi">
+        <a class="tombol emas" href="#harga">Lihat paket</a>
+        <a class="tombol garis" href="#isi">Intip isinya</a>
+      </div>
+      <div class="catat">Bahasa Indonesia · English · <span class="han">中文</span></div>
+    </div>
+    <img class="sampul" src="gambar/ebook.jpg" alt="Sampul dan halaman ebook Life Blueprint" width="700" height="490">
+  </div>
+</header>
+
+<div class="pita"><div class="isi">
+  <div><b>50+</b>halaman personal</div>
+  <div><b>12</b>istana dibaca satu per satu</div>
+  <div><b>Solar time</b>kota lahirmu</div>
+  <div><b>±15 menit</b>chart sampai di email</div>
+</div></div>
+
+<section id="kenapa">
+  <div class="isi dua">
+    <div>
+      <div class="kecil-atas">Kenapa “Bukan Ramalan”</div>
+      <h2 style="margin-top:12px">Peta nunjukin medannya. Yang jalan tetap kamu.</h2>
+      <div class="garis-emas"></div>
+      <p>Helmina belajar Zi Wei Dou Shu dari papanya sebagai panduan, bukan penentu nasib. Itu juga pesan di surat pembuka setiap ebook: chart ini bukan ramalan, tapi panduan buat jalanin hidup sebaik-baiknya.</p>
+      <p class="kutip">“Bukan ramalan. Peta diri.”<span class="han">是地图，不是命运</span></p>
+    </div>
+    <div class="solar">
+      <div class="kecil-atas" style="color:var(--merah)">Yang sering kelewat</div>
+      <h3 style="font-size:22px;margin:8px 0 4px;color:var(--navy)">Jam di akta ≠ jam matahari</h3>
+      <p style="font-size:14px;color:var(--pudar);margin:0 0 8px">Jam di akta ikut zona waktu. Zi Wei Dou Shu ikut posisi matahari di kota lahirmu. Contoh (data contoh, bukan punya siapa-siapa):</p>
+      <div class="baris"><small>Lahir di Medan, jam di akta</small><span class="jam">09.10</span></div>
+      <div class="baris"><small>Solar time Medan</small><span class="jam emas">08.35</span></div>
+      <p style="font-size:14px;color:var(--pudar);margin:12px 0 0">Bedanya cukup buat memindahkan Istana Diri. Karena itu chart kamu selalu dihitung dari kota lahir.</p>
+    </div>
+  </div>
+</section>
+
+<section id="isi" class="krem">
+  <div class="isi">
+    <div class="tengah">
+      <div class="kecil-atas" style="color:var(--merah)">Isi Life Blueprint</div>
+      <h2 style="margin-top:12px">Satu buku, khusus dari chart kamu</h2>
+      <div class="garis-emas"></div>
+    </div>
+    <div class="grid-isi">
+      <div class="kartu-isi"><div class="no">01</div><h3>Surat dari Helmina</h3><p>Pesan pembuka: chart ini panduan, bukan penentu nasib.</p></div>
+      <div class="kartu-isi"><div class="no">02</div><h3>Zi Wei Dou Shu + BaZi</h3><p>Dihitung pakai solar time kota lahir kamu.</p></div>
+      <div class="kartu-isi"><div class="no">03</div><h3>12 istana</h3><p>Diri, pasangan, karier, keuangan, sampai orang tua, dibaca satu per satu.</p></div>
+      <div class="kartu-isi"><div class="no">04</div><h3>Siklus 10 tahun</h3><p><span class="han">大限</span> dà xiàn: tiap 10 tahun, istana yang jadi “panggung” kamu berganti.</p></div>
+      <div class="kartu-isi"><div class="no">05</div><h3>Tahun 2027</h3><p>Gambaran setahun dari chart kamu, plus jurnal 12 bulan buat diisi sendiri.</p></div>
+      <div class="kartu-isi"><div class="no">06</div><h3>Topik bedah khusus</h3><p>Karier, pasangan, hubungan dengan anak, atau dengan orang tua. Mulai 1 topik, bisa sampai 4.</p></div>
+      <div class="kartu-isi"><div class="no">07</div><h3>Chart lengkap</h3><p>Chart Zi Wei Dou Shu kamu, termasuk tanggal lunar, juga dikirim ke email.</p></div>
+      <div class="kartu-isi"><div class="no">08</div><h3>PDF siap simpan</h3><p>Bisa dibaca di HP, disimpan, atau dicetak.</p></div>
+    </div>
+    <div class="halaman">
+      <figure><img src="gambar/bab1.jpg" alt="Halaman bab gambaran hidup" loading="lazy" width="360" height="511"><figcaption>Gambaran hidup</figcaption></figure>
+      <figure><img src="gambar/bab2.jpg" alt="Halaman bab 12 istana" loading="lazy" width="360" height="511"><figcaption>12 istana</figcaption></figure>
+      <figure><img src="gambar/bab3.jpg" alt="Halaman bab siklus 10 tahun" loading="lazy" width="360" height="511"><figcaption>Siklus 10 tahun</figcaption></figure>
+      <figure><img src="gambar/bab4.jpg" alt="Halaman bab Zi Wei Dou Shu dan BaZi" loading="lazy" width="360" height="511"><figcaption>Zi Wei × BaZi</figcaption></figure>
+      <figure><img src="gambar/bab6.jpg" alt="Halaman bab tahun 2027" loading="lazy" width="360" height="511"><figcaption>Tahun 2027</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="cara">
+  <div class="isi">
+    <div class="tengah">
+      <div class="kecil-atas" style="color:var(--merah)">Cara pesan</div>
+      <h2 style="margin-top:12px">Tiga langkah, semuanya online</h2>
+      <div class="garis-emas"></div>
+    </div>
+    <div class="langkah">
+      <div><h3>Pilih paket & bayar</h3>Pembayaran lewat Lynk. Order ID-nya dikirim ke email kamu.</div>
+      <div><h3>Isi data lahir</h3>Tanggal, jam, dan kota lahir di form order. Nggak yakin jamnya? Pilih “perkiraan”, nanti dapat panduan cek jam.</div>
+      <div><h3>Terima di email</h3>Chart datang ±15 menit. Ebook Life Blueprint menyusul paling lambat 7 hari.</div>
+    </div>
+  </div>
+</section>
+
+<section id="harga" class="krem">
+  <div class="isi">
+    <div class="tengah">
+      <div class="kecil-atas" style="color:var(--merah)">Paket</div>
+      <h2 style="margin-top:12px">Pilih yang pas buat kamu</h2>
+      <div class="garis-emas"></div>
+    </div>
+    <div class="harga">
+      <div class="paket">
+        <div class="label">Kerjakan sendiri</div>
+        <h3>Chart saja</h3>
+        <div class="rp">Rp50.000</div>
+        <ul>
+          <li>Chart Zi Wei Dou Shu (solar time)</li>
+          <li>Prompt AI untuk kamu tanyakan sendiri ke ChatGPT / Claude / Gemini</li>
+          <li>Dikirim ke email ±15 menit</li>
+        </ul>
+        <a class="tombol gelap" href="https://lynk.id/zenhelmina/2oe5o81er85w" target="_blank" rel="noopener">Pesan chart</a>
+      </div>
+      <div class="paket utama">
+        <div class="label">Paling lengkap</div>
+        <h3>Life Blueprint</h3>
+        <div class="rp">Rp500.000</div>
+        <ul>
+          <li>Chart + ebook pribadi 50+ halaman</li>
+          <li>12 istana, siklus 10 tahun, Zi Wei × BaZi</li>
+          <li>Bab 2027 + jurnal 12 bulan</li>
+          <li>1 topik bedah khusus</li>
+          <li>Bahasa Indonesia atau English</li>
+        </ul>
+        <a class="tombol emas" href="https://lynk.id/zenhelmina/jpw2lojp2k27" target="_blank" rel="noopener">Pesan Life Blueprint</a>
+      </div>
+      <div class="paket">
+        <div class="label han" style="letter-spacing:.1em">中文版</div>
+        <h3>Life Blueprint Mandarin</h3>
+        <div class="rp">Rp750.000</div>
+        <ul>
+          <li>Isi sama dengan Life Blueprint</li>
+          <li>Ditulis dalam huruf Mandarin sederhana (<span class="han">简体</span>)</li>
+          <li>Pas buat orang tua atau keluarga yang lebih nyaman baca Mandarin</li>
+        </ul>
+        <a class="tombol gelap" href="#" aria-disabled="true">Link menyusul</a>
+      </div>
+    </div>
+    <div class="addon"><b>Mau dibahas lebih dari 1 topik?</b> Tambah saat checkout Life Blueprint: 2 topik +Rp100.000 · 3 topik +Rp200.000 · 4 topik +Rp250.000.</div>
+
+    <div class="tengah" style="margin-top:64px">
+      <div class="kecil-atas" style="color:var(--merah)">Sudah punya Life Blueprint?</div>
+      <h2 style="margin-top:12px;font-size:clamp(24px,3.4vw,32px)">Tambahan untuk ebook kamu</h2>
+      <div class="garis-emas"></div>
+    </div>
+    <div class="harga dua-kolom">
+      <div class="paket">
+        <div class="label">Add-on</div>
+        <h3>Topik tambahan</h3>
+        <div class="rp" style="font-size:26px">+1 topik Rp150.000</div>
+        <ul>
+          <li>+2 topik Rp250.000 · +3 topik Rp300.000</li>
+          <li>Bab baru ditulis dari chart di ebook kamu, lalu ebook lengkapnya dikirim ulang</li>
+          <li>Ditulis dalam bahasa yang sama dengan ebook kamu</li>
+        </ul>
+        <a class="tombol gelap" href="https://lynk.id/zenhelmina/zx8l6qwmye1l" target="_blank" rel="noopener">Tambah topik</a>
+      </div>
+      <div class="paket">
+        <div class="label han" style="letter-spacing:.1em">中文版</div>
+        <h3>Versi Mandarin ebook kamu</h3>
+        <div class="rp" style="font-size:26px">Harga menyusul</div>
+        <ul>
+          <li>Ebook yang sudah kamu punya, ditulis ulang dalam huruf Mandarin sederhana (<span class="han">简体</span>)</li>
+          <li>Pakai chart yang sama, tanpa isi form data lahir lagi</li>
+        </ul>
+        <a class="tombol gelap" href="#" aria-disabled="true">Link menyusul</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="zh">
+  <div class="isi dua">
+    <div>
+      <div class="kecil-atas">Versi Mandarin</div>
+      <h2 style="margin-top:12px"><span class="han">紫微斗数 · 人生蓝图</span><br>Life Blueprint <span class="han">中文版</span></h2>
+      <div class="garis-emas"></div>
+      <p class="han" style="font-size:17px;color:#fff">根据您的出生日期、时间与出生城市，以真太阳时排出紫微斗数命盘，写成一本专属于您的电子书。</p>
+      <p>Bisa dipesan anaknya untuk orang tua: form boleh diisi dalam bahasa Indonesia, ebook-nya tetap Mandarin.</p>
+    </div>
+    <div class="tumpuk">
+      <img src="gambar/bab1.jpg" alt="第一章 人生总览" loading="lazy" width="360" height="511">
+      <img src="gambar/bab2.jpg" alt="第二章 人生十二宫" loading="lazy" width="360" height="511" style="margin-top:28px">
+      <img src="gambar/bab3.jpg" alt="第三章 十年大限" loading="lazy" width="360" height="511">
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="isi">
+    <div class="tengah">
+      <div class="kecil-atas" style="color:var(--merah)">Pertanyaan</div>
+      <h2 style="margin-top:12px">Yang sering ditanya</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Ini sebenarnya apa?</summary><p>Zi Wei Dou Shu (<span class="han">紫微斗數</span>) adalah ilmu dari China yang membaca 12 “istana” kehidupan, seperti diri, karier, pasangan, dan keuangan, dari tanggal, jam, dan kota lahir. Kami memakainya sebagai peta diri untuk refleksi, bukan untuk menebak nasib.</p></details>
+      <details><summary>Bedanya chart saja dan Life Blueprint?</summary><p>Chart saja: gambar chart lengkap plus prompt yang bisa kamu tanyakan sendiri ke AI. Life Blueprint: bacaannya sudah disusun khusus dari chart kamu jadi ebook 50+ halaman, plus topik yang dibahas lebih dalam. Tinggal baca.</p></details>
+      <details><summary>Saya nggak tahu jam lahir pasti</summary><p>Nggak apa-apa. Di form pilih “perkiraan”. Kamu akan dapat email berisi panduan mencari jam yang paling pas, lalu isi form lagi dengan Order ID yang sama.</p></details>
+      <details><summary>Kenapa kota lahir ditanya?</summary><p>Karena jam di akta belum tentu sama dengan solar time, yaitu jam asli menurut posisi matahari di kota lahirmu. Chart dihitung dari kota itu supaya lebih tepat.</p></details>
+      <details><summary>Bisa dipesan untuk orang lain?</summary><p>Bisa. Isi form dengan data lahir orang yang dibuatkan chart. Untuk beberapa orang, isi form sekali per orang dengan Order ID yang sama.</p></details>
+      <details><summary>Email belum masuk?</summary><p>Cek folder Spam atau Promosi dulu. Kalau masih belum ada, cek status order atau kabari kami di <a href="https://zenhelmina.github.io/order-help/" target="_blank" rel="noopener">Order Help</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="penutup">
+  <div class="isi">
+    <h2>Kenali dirimu, bukan menebak nasib</h2>
+    <p>Mulai dari tanggal dan jam lahirmu.</p>
+    <a class="tombol emas" href="https://lynk.id/zenhelmina/jpw2lojp2k27" target="_blank" rel="noopener">Pesan Life Blueprint</a>
+  </div>
+</section>
+
+<footer><div class="isi">
+  <div>© 2026 Bukan Ramalan · Zi Wei Dou Shu · by @zenhelmina</div>
+  <nav>
+    <a href="https://zenhelmina.github.io/order-help/order/">Form data lahir</a>
+    <a href="https://zenhelmina.github.io/order-help/topik/">Topik tambahan</a>
+    <a href="https://zenhelmina.github.io/order-help/">Order Help</a>
+    <a href="https://www.instagram.com/bukanramalan.id/" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+</div></footer>
+
+</body>
+</html>

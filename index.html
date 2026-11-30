@@ -147,6 +147,9 @@
   .bahasa button[aria-pressed=true] { background: var(--emas); color: var(--navy); }
   .bahasa button:focus-visible { outline: 2px solid var(--emas); outline-offset: -2px; }
   .kanan { display: flex; align-items: center; gap: 12px; }
+  .bantuan { color: var(--emas-muda); text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 4px; }
+  .bantuan:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 480px) { .kanan { gap: 8px; } .bahasa button { padding: 7px 10px; } }
   html[lang=zh] [data-hanya=id], html[lang=id] [data-hanya=zh] { display: none !important; }
   html[lang=zh] body { font-family: var(--sans), 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; }
   html[lang=zh] h1, html[lang=zh] h2, html[lang=zh] h3, html[lang=zh] summary, html[lang=zh] .kutip { font-family: var(--serif), var(--han); letter-spacing: .02em; }
@@ -174,6 +177,7 @@
 <nav><div class="isi">
   <a class="logo" href="#">Bukan <span>Ramalan</span></a>
   <div class="kanan">
+    <a class="bantuan" href="https://zenhelmina.github.io/order-help/" target="_blank" rel="noopener" data-zh="帮助">Help</a>
     <div class="bahasa" role="group" aria-label="Bahasa / 语言">
       <button type="button" data-lang="id" aria-pressed="true">Indonesia</button><button type="button" data-lang="zh" aria-pressed="false">中文</button>
     </div>

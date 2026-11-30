@@ -8,6 +8,7 @@
 <meta property="og:title" content="Life Blueprint · Bukan Ramalan">
 <meta property="og:description" content="Ebook pribadi dari chart Zi Wei Dou Shu kamu sendiri. Bukan ramalan, tapi peta diri.">
 <meta property="og:image" content="gambar/ebook.jpg">
+<script>if (Date.now() >= Date.parse('2026-12-01T00:00:00+07:00')) document.documentElement.classList.add('selesai-promo');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400;500;600&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
 <link rel="alternate" hreflang="zh" href="https://bukanramalan.id/?lang=zh">
@@ -134,6 +135,11 @@
   footer .isi { display: flex; flex-wrap: wrap; gap: 18px 28px; justify-content: space-between; }
   footer nav { all: unset; display: flex; flex-wrap: wrap; gap: 8px 20px; }
   footer a { text-decoration: none; } footer a:hover { color: var(--emas); }
+
+  /* harga promo: otomatis hilang 1 Des 2026 00.00 WIB */
+  .rp .coret { font-size: 20px; opacity: .55; margin-right: 6px; font-weight: 400; }
+  .catatan-promo { font-size: 13px; color: var(--emas); margin-top: 2px; }
+  html.selesai-promo .promo, html:not(.selesai-promo) .normal { display: none; }
 
   /* dua bahasa */
   .bahasa { display: inline-flex; border: 1px solid rgba(214,178,106,.45); border-radius: 999px; overflow: hidden; }
@@ -282,7 +288,8 @@
       <div class="paket utama" id="kartu-lb">
         <div class="label" data-zh="印尼文 / 英文版">Paling lengkap</div>
         <h3>Life Blueprint</h3>
-        <div class="rp">Rp500.000</div>
+        <div class="rp"><span class="promo"><s class="coret">Rp500.000</s> Rp250.000</span><span class="normal">Rp500.000</span></div>
+        <div class="catatan-promo promo" data-zh="促销价至 11 月 30 日，12 月 1 日起 Rp500.000">Harga promo sampai 30 Nov, mulai 1 Des Rp500.000</div>
         <ul>
           <li data-zh="命盘 + 50 多页专属电子书">Chart + ebook pribadi 50+ halaman</li>
           <li data-zh="十二宫、十年大限、紫微 × 八字">12 istana, siklus 10 tahun, Zi Wei × BaZi</li>

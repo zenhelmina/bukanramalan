@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tukar Gift Voucher · Bukan Ramalan</title>
+<meta name="robots" content="noindex">
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #101630; color: #F6EFE2;
+         font: 300 16px/1.6 'Poppins', system-ui, sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
+  a { color: #D6B26A; }
+  .kotak { max-width: 420px; }
+  h1 { font: 500 26px Georgia, serif; margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<div class="kotak">
+  <h1 id="judul">Membuka form…</h1>
+  <p id="teks">Kode voucher kamu sedang diisikan otomatis.</p>
+  <p><a id="lanjut" href="https://zenhelmina.github.io/order-help/order/">Klik di sini kalau form belum terbuka</a></p>
+</div>
+<script>
+  // Gift voucher (2026-11-30): ?k=ZWDS-FREE-XXXXX[&lang=zh] → form order dengan kode sudah terisi.
+  var q = new URLSearchParams(location.search);
+  var kode = (q.get('k') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 40);
+  var zh = q.get('lang') === 'zh';
+  var url = 'https://zenhelmina.github.io/order-help/order/' + (kode || zh ? '?' : '') +
+    (kode ? 'id=' + encodeURIComponent(kode) : '') + (kode && zh ? '&' : '') + (zh ? 'lang=zh' : '');
+  if (zh) {
+    document.documentElement.lang = 'zh';
+    document.getElementById('judul').textContent = '正在打开表格…';
+    document.getElementById('teks').textContent = '您的兑换码会自动填好。';
+    document.getElementById('lanjut').textContent = '如果表格没有打开，请点这里';
+  }
+  document.getElementById('lanjut').href = url;
+  location.replace(url);
+</script>
+</body>
+</html>

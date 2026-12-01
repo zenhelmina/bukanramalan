@@ -26,7 +26,35 @@
     --krem: #f6efe2; --kertas: #fbf7ef; --tinta: #28201a; --pudar: #766856; --merah: #9b2b1f;
     --serif: 'Playfair Display', Georgia, serif; --lora: 'Lora', Georgia, serif;
     --sans: 'Poppins', system-ui, sans-serif; --skrip: 'Dancing Script', cursive;
+    /* tema amplop (o=...): klasik = default */
+    --a-belakang: #e9dcc2; --a-depan: #f3e9d6; --a-tutup: #efe3cb; --a-lipat: rgba(160,130,80,.18);
+    --a-tinta: var(--tinta); --a-pudar: var(--pudar);
+    --s-terang: #c2483a; --s-warna: var(--merah); --s-gelap: #6d1c13; --s-teks: #f3d9c9;
+    --k1: var(--emas); --k2: var(--emas-muda);
   }
+  /* Ulang tahun: rose lembut + emas */
+  html[data-o="ultah"] {
+    --a-belakang: #e8c9c3; --a-depan: #f4dfda; --a-tutup: #efd3cd; --a-lipat: rgba(150,80,80,.16);
+    --a-tinta: #4a2a2a; --a-pudar: #8a6260;
+    --s-terang: #ecd08f; --s-warna: #c9a058; --s-gelap: #8f6a2c; --s-teks: #fff7e6;
+    --k1: #e9a9a0; --k2: var(--emas);
+  }
+  /* Natal & Tahun Baru: hijau tua + emas + merah segel */
+  html[data-o="natal"] {
+    --a-belakang: #173a2c; --a-depan: #1f4d3a; --a-tutup: #1b4433; --a-lipat: rgba(214,178,106,.22);
+    --a-tinta: #f6efe2; --a-pudar: #d6b26a;
+    --k1: var(--emas); --k2: #ffffff;
+  }
+  /* Imlek: merah angpao + emas */
+  html[data-o="imlek"] {
+    --a-belakang: #8f1d17; --a-depan: #b3261e; --a-tutup: #a52219; --a-lipat: rgba(255,215,140,.25);
+    --a-tinta: #fbe6b8; --a-pudar: #e8c37a;
+    --s-terang: #f2d58e; --s-warna: #d1a44c; --s-gelap: #94701f; --s-teks: #8f1d17;
+    --k1: #f2d58e; --k2: #e0473a;
+  }
+  .salju { position: fixed; top: -10px; z-index: 0; pointer-events: none; width: 4px; height: 4px; border-radius: 50%;
+           background: #fff; opacity: .7; animation: turun linear infinite; }
+  @keyframes turun { to { transform: translate(var(--geser), 105vh); } }
   html[lang="zh"] { --lora: 'Noto Serif SC', 'Lora', serif; --serif-zh: 'Noto Serif SC', serif; }
   * { box-sizing: border-box; }
   html, body { margin: 0; min-height: 100%; }
@@ -59,7 +87,7 @@
   .amplop.buka { animation: none; cursor: default; }
 
   .belakang, .depan, .tutup { position: absolute; inset: 0; border-radius: 10px; }
-  .belakang { background: #e9dcc2; box-shadow: 0 22px 40px rgba(0,0,0,.45); }
+  .belakang { background: var(--a-belakang); box-shadow: 0 22px 40px rgba(0,0,0,.45); }
 
   .surat-mini {
     position: absolute; left: 6%; right: 6%; top: 8%; height: 86%;
@@ -77,25 +105,25 @@
   }
 
   .depan {
-    z-index: 3; background: #f3e9d6;
+    z-index: 3; background: var(--a-depan);
     clip-path: polygon(0 0, 50% 47%, 100% 0, 100% 100%, 0 100%);
     display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6%;
   }
   .depan::before { /* lipatan samping */
     content: ""; position: absolute; inset: 0; border-radius: 10px;
-    background: linear-gradient(to top right, transparent 49.6%, rgba(160,130,80,.18) 50%, transparent 50.6%),
-                linear-gradient(to top left, transparent 49.6%, rgba(160,130,80,.18) 50%, transparent 50.6%);
+    background: linear-gradient(to top right, transparent 49.6%, var(--a-lipat) 50%, transparent 50.6%),
+                linear-gradient(to top left, transparent 49.6%, var(--a-lipat) 50%, transparent 50.6%);
   }
   .depan::after { /* bingkai emas tipis */
     content: ""; position: absolute; inset: 7px; border: 1px solid rgba(214,178,106,.55); border-radius: 6px;
   }
-  .untuk { position: relative; z-index: 1; text-align: center; color: var(--tinta); }
-  .untuk small { display: block; font: 500 10px/1 var(--sans); letter-spacing: .2em; color: var(--pudar); text-transform: uppercase; }
+  .untuk { position: relative; z-index: 1; text-align: center; color: var(--a-tinta); }
+  .untuk small { display: block; font: 500 10px/1 var(--sans); letter-spacing: .2em; color: var(--a-pudar); text-transform: uppercase; }
   .untuk b { display: block; font: italic 400 clamp(20px, 6vw, 26px)/1.3 var(--serif); margin-top: 4px; max-width: calc(var(--w) * .8); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   html[lang="zh"] .untuk b { font: 600 clamp(19px, 5.5vw, 24px)/1.3 var(--serif-zh); }
 
   .tutup {
-    z-index: 4; height: 50%; background: #efe3cb; border-radius: 10px 10px 0 0;
+    z-index: 4; height: 50%; background: var(--a-tutup); border-radius: 10px 10px 0 0;
     clip-path: polygon(0 0, 100% 0, 50% 100%);
     transform-origin: top center; transition: transform .7s cubic-bezier(.4,0,.2,1), z-index 0s .35s;
     filter: drop-shadow(0 3px 2px rgba(0,0,0,.12));
@@ -109,14 +137,14 @@
   .segel {
     position: absolute; z-index: 5; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px;
     border-radius: 50%; display: grid; place-items: center;
-    background: radial-gradient(circle at 35% 30%, #c2483a, var(--merah) 55%, #6d1c13);
+    background: radial-gradient(circle at 35% 30%, var(--s-terang), var(--s-warna) 55%, var(--s-gelap));
     box-shadow: 0 3px 8px rgba(0,0,0,.35), inset 0 0 0 4px rgba(0,0,0,.12), inset 0 0 0 6px rgba(255,255,255,.06);
-    color: #f3d9c9; font: 600 24px/1 'Noto Serif SC', serif;
+    color: var(--s-teks); font: 600 24px/1 'Noto Serif SC', serif;
     transition: transform .45s cubic-bezier(.5,-0.5,.6,1.4), opacity .45s;
   }
   .segel::before { /* lelehan lilin */
     content: ""; position: absolute; inset: -5px; border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%;
-    background: var(--merah); z-index: -1; filter: brightness(.85);
+    background: var(--s-warna); z-index: -1; filter: brightness(.85);
   }
 
   .petunjuk { margin-top: 30px; font: 400 14px/1 var(--sans); color: var(--emas-muda); letter-spacing: .04em; display: flex; align-items: center; gap: 8px; animation: denyut 1.8s ease-in-out infinite; }
@@ -150,7 +178,23 @@
   .ttd { margin-top: 18px; }
   .ttd i { font: italic 400 15px/1 var(--lora); color: var(--pudar); }
   html[lang="zh"] .ttd i { font-family: 'Lora', serif; }
-  .ttd b { display: block; font: 600 40px/1.1 var(--skrip); color: var(--navy); margin-top: 2px; }
+  .ttd b { display: block; font: 600 40px/1.1 var(--skrip); color: var(--navy); margin-top: 2px; overflow-wrap: anywhere; }
+  .isi p.pesan { white-space: pre-line; overflow-wrap: anywhere; }
+  .catatan { font: 400 13.5px/1.6 var(--sans); color: var(--pudar); margin: 18px 0 0; padding-top: 14px; border-top: 1px solid #eadfca; }
+  html[lang="zh"] .catatan { font-family: 'Noto Serif SC', var(--sans); }
+  .untuk .dari-amplop { margin-top: 5px; text-transform: none; letter-spacing: .04em; font-size: 11px; }
+  .klaim.contoh { opacity: .55; pointer-events: none; }
+  .kode-kanan .kode.contoh { white-space: normal; font-size: 12.5px; }
+  body.ada-bar { padding-bottom: 150px; }
+  .bar-contoh { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+    background: rgba(9,13,32,.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-top: 1px solid rgba(214,178,106,.35);
+    display: flex; flex-direction: column; align-items: center; gap: 9px; text-align: center; }
+  .bc-judul { font: 500 11px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--emas); }
+  .bc-acara { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .bc-acara a { font: 500 12.5px/1 var(--sans); color: var(--emas-muda); text-decoration: none; border: 1px solid rgba(214,178,106,.4); border-radius: 999px; padding: 7px 12px; }
+  .bc-acara a[aria-current] { background: var(--emas); color: var(--navy); border-color: var(--emas); }
+  .bc-cta { font: 600 14px/1 var(--sans); color: var(--navy); background: linear-gradient(180deg, #e2c27f, var(--emas)); text-decoration: none; border-radius: 12px; padding: 12px 18px; width: min(100%, 360px); }
+  .kode.contoh { font: 400 12.5px/1.4 var(--sans); white-space: normal; letter-spacing: 0; color: var(--emas-muda); }
 
   .tiket {
     position: relative; margin: 22px -6px 6px; background: var(--navy); color: #fff; border-radius: 14px;
@@ -193,8 +237,9 @@
 
   /* kilau emas */
   .kilau { position: fixed; z-index: 3; pointer-events: none; width: 7px; height: 7px; border-radius: 50%;
-           background: var(--emas); box-shadow: 0 0 8px var(--emas); animation: terbang 1.3s cubic-bezier(.15,.7,.3,1) forwards; }
-  .kilau.bintik { width: 4px; height: 4px; background: var(--emas-muda); }
+           background: var(--k1); box-shadow: 0 0 8px var(--k1); animation: terbang 1.3s cubic-bezier(.15,.7,.3,1) forwards; }
+  .kilau.bintik { width: 4px; height: 4px; background: var(--k2); }
+  html[data-o="ultah"] .kilau { border-radius: 1px; width: 6px; height: 10px; box-shadow: none; }
   @keyframes terbang { to { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; } }
 
   @media (max-width: 355px) { .qr { width: 80px; height: 80px; } .kode-kanan .kode { font-size: 11.5px; } }
@@ -219,10 +264,10 @@
       <div class="tiket-mini">Life Blueprint</div>
     </div>
     <div class="depan">
-      <div class="untuk"><small id="t-untuk">untuk</small><b id="nama-amplop">Kamu</b></div>
+      <div class="untuk"><small id="t-untuk">untuk</small><b id="nama-amplop">Kamu</b><small class="dari-amplop" id="dari-amplop" hidden></small></div>
     </div>
     <div class="tutup"></div>
-    <div class="segel" aria-hidden="true">紫</div>
+    <div class="segel" id="segel" aria-hidden="true">紫</div>
   </button>
 
   <div class="petunjuk" id="petunjuk"><span aria-hidden="true">👆</span><em id="t-ketuk" style="font-style:normal">Ketuk amplopnya</em></div>
@@ -241,7 +286,8 @@
         <p id="p1"></p>
         <p id="p2"></p>
       </div>
-      <div class="ttd"><i>Warm regards,</i><b>Helmina</b></div>
+      <div class="ttd"><i id="ttd-i">Warm regards,</i><b id="ttd-b">Helmina</b></div>
+      <p class="catatan" id="p3" hidden></p>
 
       <div class="tiket">
         <div class="tiket-dalam">
@@ -271,7 +317,51 @@
 <script>
 (function () {
   var q = new URLSearchParams(location.search);
-  var kode = (q.get('k') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 40);
+
+  // Amplop CONTOH untuk calon pembeli (contoh=1): isi contoh, tanpa kode asli, ada bar pilih acara.
+  var contoh = q.get('contoh') === '1';
+  if (contoh) {
+    var cl = (q.get('lang') || 'id').toLowerCase(); if (cl !== 'en' && cl !== 'zh') cl = 'id';
+    var co = (q.get('o') || 'ultah').toLowerCase(); if (['', 'ultah', 'natal', 'imlek', 'klasik'].indexOf(co) < 0) co = 'ultah';
+    if (co === 'klasik') co = '';
+    var PESAN_CONTOH = {
+      '': { id: 'Terima kasih sudah jadi bagian penting di hidupku. Ini hadiah kecil dariku, semoga suka.',
+            en: 'Thank you for being such an important part of my life. A little gift from me, I hope you like it.',
+            zh: '谢谢你一直是我生命中重要的人。这是我送你的一份小礼物，希望你喜欢。' },
+      ultah: { id: 'Selamat ulang tahun! Semoga tahun ini kamu makin kenal diri sendiri, dan makin sayang sama diri sendiri juga.',
+               en: 'Happy birthday! I hope this year you get to know yourself better, and love yourself a little more too.',
+               zh: '生日快乐！愿新的一岁，你更了解自己，也更爱自己。' },
+      natal: { id: 'Selamat Natal dan Tahun Baru! Hadiah kecil buat nemenin kamu refleksi dan mulai tahun depan dengan lebih mantap.',
+               en: 'Merry Christmas and Happy New Year! A little gift to keep you company as you reflect and step into the new year.',
+               zh: '圣诞快乐，新年快乐！送你一份小礼物，陪你回顾这一年，也迎接新的开始。' },
+      imlek: { id: 'Gong Xi Fa Cai! Semoga tahun ini penuh rezeki, sehat selalu, dan makin kenal diri sendiri.',
+               en: 'Happy Lunar New Year! Wishing you good fortune, good health, and a deeper understanding of yourself.',
+               zh: '新年快乐，恭喜发财！愿你新的一年福气满满，身体健康，也更了解自己。' }
+    };
+    q.set('p', '1'); q.set('o', co); q.set('lang', cl);
+    if (!q.get('n')) q.set('n', cl === 'zh' ? '小雅' : 'Lia');
+    if (!q.get('d')) q.set('d', cl === 'zh' ? '阿迪' : 'Andi');
+    if (!q.get('m')) q.set('m', PESAN_CONTOH[co][cl]);
+    if (!q.get('t')) q.set('t', '1');
+
+    var BAR = {
+      id: { judul: 'Ini contoh amplop', klasik: 'Klasik', ultah: 'Ulang tahun', natal: 'Natal', imlek: 'Imlek', cta: 'Buat untuk orang tersayang →' },
+      en: { judul: 'This is a sample envelope', klasik: 'Classic', ultah: 'Birthday', natal: 'Christmas', imlek: 'Lunar New Year', cta: 'Make one for someone →' },
+      zh: { judul: '这是信封示例', klasik: '经典', ultah: '生日', natal: '圣诞', imlek: '新年', cta: '为重要的人制作 →' }
+    }[cl];
+    var bar = document.createElement('nav'); bar.className = 'bar-contoh';
+    var html = '<span class="bc-judul">' + BAR.judul + '</span><span class="bc-acara">';
+    [['ultah', 'ultah'], ['natal', 'natal'], ['imlek', 'imlek'], ['klasik', '']].forEach(function (a) {
+      var aktif = co === a[1];
+      html += '<a href="?contoh=1&o=' + a[0] + (cl !== 'id' ? '&lang=' + cl : '') + '"' + (aktif ? ' aria-current="true"' : '') + '>' + BAR[a[0]] + '</a>';
+    });
+    html += '</span><a class="bc-cta" href="/kirim-hadiah/' + (cl !== 'id' ? '?lang=' + cl : '') + '">' + BAR.cta + '</a>';
+    bar.innerHTML = html;
+    document.body.appendChild(bar);
+    document.body.classList.add('ada-bar');
+  }
+
+  var kode =(q.get('k') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 40);
   var nama = (q.get('n') || '').replace(/[<>]/g, '').trim().slice(0, 40);
   var lang = (q.get('lang') || 'id').toLowerCase();
   if (lang !== 'en' && lang !== 'zh') lang = 'id';
@@ -286,7 +376,10 @@
       d1: 'Chart + ebook pribadi', d2: function (t) { return t + ' topik bedah khusus'; },
       scan: 'Scan QR atau salin kode', salin: 'Salin kode', tersalin: 'Tersalin ✓', klaim: 'Klaim hadiahku',
       cara: 'Ketuk tombol di atas, isi data lahir, kodenya sudah terisi otomatis.',
-      kaki: 'Chart masuk email ±15 menit · ebook dikirim maks. 7 hari'
+      kaki: 'Chart masuk email ±15 menit · ebook dikirim maks. 7 hari',
+      dariAmplop: function (d) { return 'dari ' + d; }, ttdDari: 'Salam hangat,',
+      isiHadiah: 'Isinya Life Blueprint: ebook pribadi dari chart Zi Wei Dou Shu kamu sendiri. Bukan ramalan, cuma peta kecil buat kenal diri.',
+      kodeNanti: 'Kode & QR asli muncul di sini setelah pembayaran'
     },
     en: {
       title: 'A gift for you · Bukan Ramalan', ajakan: 'A gift for you', untuk: 'for', ketuk: 'Tap the envelope',
@@ -296,7 +389,10 @@
       d1: 'Chart + personal ebook', d2: function (t) { return t + (t > 1 ? ' in-depth topics' : ' in-depth topic'); },
       scan: 'Scan the QR or copy the code', salin: 'Copy code', tersalin: 'Copied ✓', klaim: 'Claim my gift',
       cara: 'Tap the button above and fill in your birth details. The code is already filled in.',
-      kaki: 'Chart arrives by email in ±15 min · ebook within 7 days'
+      kaki: 'Chart arrives by email in ±15 min · ebook within 7 days',
+      dariAmplop: function (d) { return 'from ' + d; }, ttdDari: 'With love,',
+      isiHadiah: 'Inside: Life Blueprint, a personal ebook written from your own Zi Wei Dou Shu chart. Not fortune-telling, just a small map to know yourself better.',
+      kodeNanti: 'Your real code & QR appear here after payment'
     },
     zh: {
       title: '有一份礼物给您 · Bukan Ramalan', ajakan: '有一份礼物给您', untuk: '致', ketuk: '请轻点信封',
@@ -306,7 +402,10 @@
       d1: '命盘 + 专属电子书', d2: function (t) { return t + ' 个专题深读'; },
       scan: '扫码或复制兑换码', salin: '复制兑换码', tersalin: '已复制 ✓', klaim: '领取我的礼物',
       cara: '点击上方按钮，填写出生资料，兑换码已自动填好。',
-      kaki: '命盘约15分钟内寄到邮箱 · 电子书7天内寄出'
+      kaki: '命盘约15分钟内寄到邮箱 · 电子书7天内寄出',
+      dariAmplop: function (d) { return '来自 ' + d; }, ttdDari: '满满的祝福，',
+      isiHadiah: '里面是 Life Blueprint：根据您自己的紫微斗数命盘撰写的专属电子书。这不是算命，而是一张认识自己的小地图。',
+      kodeNanti: '付款后，这里会显示真正的兑换码和二维码'
     }
   }[lang];
 
@@ -315,6 +414,27 @@
   document.title = T.title;
   var n = nama || T.tanpaNama;
   $('t-ajakan').textContent = T.ajakan;
+
+  // Acara (o=ultah|natal|imlek): warna amplop, segel, judul. Kosong = klasik.
+  var ACARA = {
+    ultah: { segel: '壽', id: 'Selamat ulang tahun!', en: 'Happy birthday!', zh: '生日快乐！' },
+    natal: { segel: '✦', id: 'Selamat Natal & Tahun Baru', en: 'Merry Christmas & Happy New Year', zh: '圣诞快乐，新年快乐' },
+    imlek: { segel: '福', id: 'Selamat Tahun Baru Imlek', en: 'Happy Lunar New Year', zh: '新年快乐' }
+  };
+  var o = (q.get('o') || '').toLowerCase();
+  if (ACARA[o]) {
+    document.documentElement.setAttribute('data-o', o);
+    $('segel').textContent = ACARA[o].segel;
+    $('t-ajakan').textContent = ACARA[o][lang];
+    if (o === 'natal') {
+      for (var j = 0; j < 36; j++) {
+        var sj = document.createElement('i'); sj.className = 'salju';
+        var u = 2 + Math.random() * 3;
+        sj.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + u + 'px;height:' + u + 'px;animation-duration:' + (7 + Math.random() * 8) + 's;animation-delay:-' + (Math.random() * 12) + 's;--geser:' + (Math.random() * 60 - 30) + 'px';
+        document.body.appendChild(sj);
+      }
+    }
+  }
   $('t-untuk').textContent = T.untuk;
   $('t-ketuk').textContent = T.ketuk;
   $('amplop').setAttribute('aria-label', T.aria);
@@ -330,7 +450,25 @@
   $('klaim').textContent = T.klaim;
   $('cara').textContent = T.cara;
   $('kaki').textContent = T.kaki;
-  if (kode) {
+
+  // Voucher yang DIBELI orang (2026-12-01): d = nama pengirim, m = pesan pengirim.
+  var dari = (q.get('d') || '').replace(/[<>]/g, '').trim().slice(0, 40);
+  var pesan = (q.get('m') || '').replace(/[<>]/g, '').trim().slice(0, 300);
+  if (dari) {
+    $('dari-amplop').textContent = T.dariAmplop(dari); $('dari-amplop').hidden = false;
+    $('p1').textContent = pesan || T.p1; $('p1').className = 'pesan';
+    $('p2').hidden = true;
+    $('ttd-i').textContent = T.ttdDari; $('ttd-b').textContent = dari;
+    $('p3').textContent = T.isiHadiah; $('p3').hidden = false;
+  }
+  // Pratinjau di halaman order (p=1): tanpa kode asli, tombol klaim mati.
+  var pratinjau = q.get('p') === '1';
+  if (pratinjau) {
+    $('kode').textContent = T.kodeNanti; $('kode').className = 'kode contoh';
+    $('klaim').classList.add('contoh'); $('klaim').removeAttribute('href');
+  }
+
+  if (kode && !pratinjau) {
     $('kode').textContent = kode;
     $('klaim').href = '/voucher/?k=' + encodeURIComponent(kode) + (lang === 'zh' ? '&lang=zh' : '');
     // QR → link klaim lengkap (sama dengan QR di gift voucher PNG)
@@ -345,6 +483,11 @@
     if (window.qrcode) window.gambarQR();
   } else {
     $('salin').hidden = true; $('qr').style.display = 'none'; $('scan').style.display = 'none';
+  }
+  // open=1: langsung tampilkan isi surat (dipakai pratinjau "Isi surat")
+  if (q.get('open') === '1') {
+    $('tahap1').style.display = 'none';
+    $('tahap2').classList.add('muncul');
   }
 
   // bintang latar

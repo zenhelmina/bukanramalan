@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ada hadiah untukmu · Bukan Ramalan</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Ada hadiah untukmu 🎁">
+<meta property="og:description" content="Sebuah amplop kecil dari Helmina. Ketuk untuk membuka.">
+<meta name="theme-color" content="#101630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Lora:ital@0;1&family=Noto+Serif+SC:wght@400;600&family=Playfair+Display:ital,wght@0,500;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!--
+  Gift voucher amplop (2026-12-01).
+  Link: https://bukanramalan.id/hadiah/?k=ZWDS-FREE-XXXXX&n=Nama[&lang=en|zh][&t=1..4]
+    k    = kode voucher (wajib, sudah ada di sheet Voucher ZWDS)
+    n    = nama penerima (muncul di amplop & surat)
+    lang = id (default) | en | zh
+    t    = jumlah topik di tiket (default 4)
+  Tombol klaim → /voucher/?k=KODE[&lang=zh] → form order dengan kode terisi.
+-->
+<style>
+  :root {
+    --navy: #101630; --navy2: #1c244e; --emas: #d6b26a; --emas-muda: #ecd9ad;
+    --krem: #f6efe2; --kertas: #fbf7ef; --tinta: #28201a; --pudar: #766856; --merah: #9b2b1f;
+    --serif: 'Playfair Display', Georgia, serif; --lora: 'Lora', Georgia, serif;
+    --sans: 'Poppins', system-ui, sans-serif; --skrip: 'Dancing Script', cursive;
+  }
+  html[lang="zh"] { --lora: 'Noto Serif SC', 'Lora', serif; --serif-zh: 'Noto Serif SC', serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    min-height: 100vh; min-height: 100dvh; overflow-x: hidden;
+    background: radial-gradient(ellipse 120% 70% at 50% 0%, var(--navy2), var(--navy) 70%);
+    color: var(--krem); font: 300 16px/1.6 var(--sans);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 28px 18px calc(28px + env(safe-area-inset-bottom));
+    -webkit-tap-highlight-color: transparent;
+  }
+  #bintang { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .bintang { position: absolute; border-radius: 50%; background: #8a7b58; animation: kedip 4s ease-in-out infinite; }
+  @keyframes kedip { 50% { opacity: .25; } }
+
+  /* ---------- tahap 1: amplop ---------- */
+  #tahap1 { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; transition: opacity .6s, transform .8s; }
+  .atas { text-align: center; margin-bottom: 26px; }
+  .merek { font: 500 12px/1 var(--sans); letter-spacing: .22em; color: var(--emas); }
+  .ajakan { font: italic 400 clamp(26px, 7vw, 34px)/1.25 var(--serif); margin: 12px 0 0; color: var(--krem); }
+  html[lang="zh"] .ajakan { font: 600 clamp(24px, 6.5vw, 30px)/1.3 var(--serif-zh); }
+
+  .amplop {
+    --w: min(86vw, 360px); width: var(--w); height: calc(var(--w) * .74);
+    position: relative; cursor: pointer; border: 0; padding: 0; background: none;
+    perspective: 900px; animation: goyang 3.2s ease-in-out infinite; outline: none;
+  }
+  .amplop:focus-visible { outline: 2px solid var(--emas); outline-offset: 10px; border-radius: 10px; }
+  @keyframes goyang { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(-.6deg); } }
+  .amplop.buka { animation: none; cursor: default; }
+
+  .belakang, .depan, .tutup { position: absolute; inset: 0; border-radius: 10px; }
+  .belakang { background: #e9dcc2; box-shadow: 0 22px 40px rgba(0,0,0,.45); }
+
+  .surat-mini {
+    position: absolute; left: 6%; right: 6%; top: 8%; height: 86%;
+    background: var(--kertas); border-radius: 8px; z-index: 2;
+    box-shadow: 0 2px 10px rgba(0,0,0,.12);
+    display: flex; flex-direction: column; align-items: center; padding-top: 7%;
+    transition: transform 1s cubic-bezier(.2,.8,.2,1) .55s;
+  }
+  .surat-mini .garis { width: 60%; height: 6px; border-radius: 3px; background: #eadfca; margin: 5px 0; }
+  .surat-mini .garis.pendek { width: 40%; }
+  .tiket-mini {
+    margin-top: 9%; width: 78%; height: 30%; border-radius: 8px; background: var(--navy);
+    border: 1px solid var(--emas); display: grid; place-items: center;
+    font: 500 clamp(12px, 3.6vw, 15px)/1 var(--serif); color: #fff; letter-spacing: .02em;
+  }
+
+  .depan {
+    z-index: 3; background: #f3e9d6;
+    clip-path: polygon(0 0, 50% 47%, 100% 0, 100% 100%, 0 100%);
+    display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6%;
+  }
+  .depan::before { /* lipatan samping */
+    content: ""; position: absolute; inset: 0; border-radius: 10px;
+    background: linear-gradient(to top right, transparent 49.6%, rgba(160,130,80,.18) 50%, transparent 50.6%),
+                linear-gradient(to top left, transparent 49.6%, rgba(160,130,80,.18) 50%, transparent 50.6%);
+  }
+  .depan::after { /* bingkai emas tipis */
+    content: ""; position: absolute; inset: 7px; border: 1px solid rgba(214,178,106,.55); border-radius: 6px;
+  }
+  .untuk { position: relative; z-index: 1; text-align: center; color: var(--tinta); }
+  .untuk small { display: block; font: 500 10px/1 var(--sans); letter-spacing: .2em; color: var(--pudar); text-transform: uppercase; }
+  .untuk b { display: block; font: italic 400 clamp(20px, 6vw, 26px)/1.3 var(--serif); margin-top: 4px; max-width: calc(var(--w) * .8); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html[lang="zh"] .untuk b { font: 600 clamp(19px, 5.5vw, 24px)/1.3 var(--serif-zh); }
+
+  .tutup {
+    z-index: 4; height: 50%; background: #efe3cb; border-radius: 10px 10px 0 0;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center; transition: transform .7s cubic-bezier(.4,0,.2,1), z-index 0s .35s;
+    filter: drop-shadow(0 3px 2px rgba(0,0,0,.12));
+  }
+  .tutup::after {
+    content: ""; position: absolute; inset: 0; clip-path: polygon(3% 2%, 97% 2%, 50% 95%);
+    border-top: 1px solid rgba(214,178,106,.6);
+    background: linear-gradient(180deg, rgba(214,178,106,.10), transparent 60%);
+  }
+
+  .segel {
+    position: absolute; z-index: 5; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px;
+    border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle at 35% 30%, #c2483a, var(--merah) 55%, #6d1c13);
+    box-shadow: 0 3px 8px rgba(0,0,0,.35), inset 0 0 0 4px rgba(0,0,0,.12), inset 0 0 0 6px rgba(255,255,255,.06);
+    color: #f3d9c9; font: 600 24px/1 'Noto Serif SC', serif;
+    transition: transform .45s cubic-bezier(.5,-0.5,.6,1.4), opacity .45s;
+  }
+  .segel::before { /* lelehan lilin */
+    content: ""; position: absolute; inset: -5px; border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%;
+    background: var(--merah); z-index: -1; filter: brightness(.85);
+  }
+
+  .petunjuk { margin-top: 30px; font: 400 14px/1 var(--sans); color: var(--emas-muda); letter-spacing: .04em; display: flex; align-items: center; gap: 8px; animation: denyut 1.8s ease-in-out infinite; }
+  .petunjuk span { font-size: 18px; }
+  @keyframes denyut { 50% { opacity: .45; } }
+
+  /* status terbuka */
+  .amplop.buka .segel { transform: scale(1.5); opacity: 0; }
+  .amplop.buka .tutup { transform: rotateX(180deg); z-index: 1; transition-delay: .25s, .6s; }
+  .amplop.buka .surat-mini { transform: translateY(-62%); }
+  #tahap1.selesai { opacity: 0; transform: translateY(40px) scale(.96); pointer-events: none; }
+  #tahap1.selesai .petunjuk, .amplop.buka ~ .petunjuk { opacity: 0; animation: none; transition: opacity .3s; }
+
+  /* ---------- tahap 2: surat + voucher ---------- */
+  #tahap2 { position: relative; z-index: 1; width: min(100%, 460px); display: none; }
+  #tahap2.muncul { display: block; animation: naik 1s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes naik { from { opacity: 0; transform: translateY(60px) scale(.94); } to { opacity: 1; transform: none; } }
+
+  .surat {
+    background: var(--kertas); color: var(--tinta); border-radius: 18px; padding: 14px;
+    box-shadow: 0 24px 50px rgba(0,0,0,.45);
+  }
+  .surat-dalam { border: 1px solid var(--emas); border-radius: 12px; padding: 30px 24px 18px; }
+  .kop { text-align: center; }
+  .kop .merek { font-size: 11px; }
+  .kop .zwds { font: 400 14px/1.4 'Noto Serif SC', serif; color: var(--merah); margin-top: 6px; }
+  .kop hr { width: 54px; border: 0; border-top: 1.5px solid var(--emas); margin: 14px auto 0; }
+  .salam { font: italic 400 clamp(26px, 7.4vw, 32px)/1.25 var(--serif); margin: 24px 0 14px; overflow-wrap: anywhere; }
+  html[lang="zh"] .salam { font: 600 clamp(22px, 6vw, 26px)/1.4 var(--serif-zh); }
+  .isi p { font: 400 clamp(16px, 4.3vw, 18px)/1.65 var(--lora); margin: 0 0 12px; }
+  .ttd { margin-top: 18px; }
+  .ttd i { font: italic 400 15px/1 var(--lora); color: var(--pudar); }
+  html[lang="zh"] .ttd i { font-family: 'Lora', serif; }
+  .ttd b { display: block; font: 600 40px/1.1 var(--skrip); color: var(--navy); margin-top: 2px; }
+
+  .tiket {
+    position: relative; margin: 22px -6px 6px; background: var(--navy); color: #fff; border-radius: 14px;
+    box-shadow: 0 10px 22px rgba(16,22,48,.35);
+  }
+  .tiket-dalam { margin: 7px; border: 1px solid rgba(214,178,106,.8); border-radius: 9px; padding: 20px 16px 18px 18px; }
+  .tiket::before, .tiket::after { /* lubang sobekan */
+    content: ""; position: absolute; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; background: var(--kertas);
+  }
+  .tiket::before { left: -11px; } .tiket::after { right: -11px; }
+  .label { font: 600 12px/1 var(--sans); letter-spacing: .14em; color: var(--emas); }
+  .label .zh { font-family: 'Noto Serif SC', serif; letter-spacing: .05em; }
+  .produk { font: 500 clamp(30px, 8.6vw, 38px)/1.15 var(--serif); margin: 10px 0 8px; }
+  .detail { font: 300 15px/1.6 var(--sans); color: var(--emas-muda); }
+  html[lang="zh"] .detail { font-family: 'Noto Serif SC', var(--sans); font-weight: 400; }
+  .sobek { border-top: 1.5px dashed rgba(214,178,106,.55); margin: 16px 0 14px; }
+  .kode-baris { display: flex; align-items: center; gap: 12px; }
+  .kode-kanan .kode { font-size: 12.5px; letter-spacing: 0; white-space: nowrap; overflow-wrap: normal; }
+  .qr { flex: 0 0 auto; width: 94px; height: 94px; padding: 6px; background: var(--kertas); border-radius: 10px; }
+  .qr svg { display: block; width: 100%; height: 100%; }
+  .kode-kanan { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; }
+  .scan { font: 400 12px/1.4 var(--sans); color: var(--emas-muda); opacity: .85; }
+  html[lang="zh"] .scan { font-family: 'Noto Serif SC', var(--sans); }
+  .kode { font: 600 16px/1.2 ui-monospace, 'SF Mono', Menlo, monospace; color: var(--emas-muda); letter-spacing: .04em; overflow-wrap: anywhere; }
+  .salin {
+    font: 500 12px/1 var(--sans); color: var(--emas); background: transparent; border: 1px solid rgba(214,178,106,.6);
+    border-radius: 999px; padding: 8px 14px; cursor: pointer;
+  }
+  .salin:active { transform: scale(.96); }
+
+  .klaim {
+    display: block; text-align: center; text-decoration: none; margin: 22px 0 0;
+    background: linear-gradient(180deg, #e2c27f, var(--emas)); color: var(--navy);
+    font: 600 17px/1 var(--sans); padding: 18px; border-radius: 14px;
+    box-shadow: 0 10px 24px rgba(214,178,106,.25);
+  }
+  .klaim:active { transform: translateY(1px); }
+  .cara { text-align: center; font-size: 13.5px; color: var(--emas-muda); margin: 14px 8px 0; }
+  .kaki { text-align: center; font-size: 12px; color: #9a8a68; margin-top: 8px; }
+
+  /* kilau emas */
+  .kilau { position: fixed; z-index: 3; pointer-events: none; width: 7px; height: 7px; border-radius: 50%;
+           background: var(--emas); box-shadow: 0 0 8px var(--emas); animation: terbang 1.3s cubic-bezier(.15,.7,.3,1) forwards; }
+  .kilau.bintik { width: 4px; height: 4px; background: var(--emas-muda); }
+  @keyframes terbang { to { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; } }
+
+  @media (max-width: 355px) { .qr { width: 80px; height: 80px; } .kode-kanan .kode { font-size: 11.5px; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; transition-delay: 0s !important; }
+  }
+</style>
+</head>
+<body>
+<div id="bintang" aria-hidden="true"></div>
+
+<main id="tahap1">
+  <div class="atas">
+    <div class="merek">BUKAN RAMALAN</div>
+    <h1 class="ajakan" id="t-ajakan">Ada hadiah untukmu</h1>
+  </div>
+
+  <button class="amplop" id="amplop" type="button" aria-label="Buka amplop">
+    <div class="belakang"></div>
+    <div class="surat-mini" aria-hidden="true">
+      <div class="garis"></div><div class="garis pendek"></div><div class="garis"></div>
+      <div class="tiket-mini">Life Blueprint</div>
+    </div>
+    <div class="depan">
+      <div class="untuk"><small id="t-untuk">untuk</small><b id="nama-amplop">Kamu</b></div>
+    </div>
+    <div class="tutup"></div>
+    <div class="segel" aria-hidden="true">紫</div>
+  </button>
+
+  <div class="petunjuk" id="petunjuk"><span aria-hidden="true">👆</span><em id="t-ketuk" style="font-style:normal">Ketuk amplopnya</em></div>
+</main>
+
+<section id="tahap2" aria-live="polite">
+  <article class="surat">
+    <div class="surat-dalam">
+      <div class="kop">
+        <div class="merek">BUKAN RAMALAN</div>
+        <div class="zwds">紫微斗數 · Zǐ Wēi Dǒu Shù</div>
+        <hr>
+      </div>
+      <h2 class="salam" id="salam">Untuk Kamu,</h2>
+      <div class="isi">
+        <p id="p1"></p>
+        <p id="p2"></p>
+      </div>
+      <div class="ttd"><i>Warm regards,</i><b>Helmina</b></div>
+
+      <div class="tiket">
+        <div class="tiket-dalam">
+          <div class="label">GIFT VOUCHER<span class="zh" id="label-zh"></span></div>
+          <div class="produk">Life Blueprint</div>
+          <div class="detail" id="d1"></div>
+          <div class="detail" id="d2"></div>
+          <div class="sobek"></div>
+          <div class="kode-baris">
+            <div class="qr" id="qr" aria-hidden="true"></div>
+            <div class="kode-kanan">
+              <span class="kode" id="kode">ZWDS-FREE-·····</span>
+              <span class="scan" id="scan"></span>
+              <button class="salin" id="salin" type="button">Salin kode</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <a class="klaim" id="klaim" href="/voucher/">Klaim hadiahku</a>
+  <p class="cara" id="cara"></p>
+  <p class="kaki" id="kaki"></p>
+</section>
+
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var kode = (q.get('k') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 40);
+  var nama = (q.get('n') || '').replace(/[<>]/g, '').trim().slice(0, 40);
+  var lang = (q.get('lang') || 'id').toLowerCase();
+  if (lang !== 'en' && lang !== 'zh') lang = 'id';
+  var t = parseInt(q.get('t'), 10); if (!(t >= 1 && t <= 4)) t = 4;
+
+  var T = {
+    id: {
+      title: 'Ada hadiah untukmu · Bukan Ramalan', ajakan: 'Ada hadiah untukmu', untuk: 'untuk', ketuk: 'Ketuk amplopnya',
+      aria: 'Buka amplop', tanpaNama: 'Kamu', salam: function (n) { return 'Untuk ' + n + ','; },
+      p1: 'Ini hadiah kecil dari aku: Life Blueprint, ebook pribadi dari chart Zi Wei Dou Shu kamu sendiri.',
+      p2: 'Bukan ramalan, cuma peta kecil buat kenal diri. Semoga jadi teman refleksi yang hangat.',
+      d1: 'Chart + ebook pribadi', d2: function (t) { return t + ' topik bedah khusus'; },
+      scan: 'Scan QR atau salin kode', salin: 'Salin kode', tersalin: 'Tersalin ✓', klaim: 'Klaim hadiahku',
+      cara: 'Ketuk tombol di atas, isi data lahir, kodenya sudah terisi otomatis.',
+      kaki: 'Chart masuk email ±15 menit · ebook dikirim maks. 7 hari'
+    },
+    en: {
+      title: 'A gift for you · Bukan Ramalan', ajakan: 'A gift for you', untuk: 'for', ketuk: 'Tap the envelope',
+      aria: 'Open the envelope', tanpaNama: 'You', salam: function (n) { return 'Dear ' + n + ','; },
+      p1: 'A little gift from me: Life Blueprint, a personal ebook written from your own Zi Wei Dou Shu chart.',
+      p2: 'Not fortune-telling, just a small map to know yourself better. I hope it becomes a warm companion.',
+      d1: 'Chart + personal ebook', d2: function (t) { return t + (t > 1 ? ' in-depth topics' : ' in-depth topic'); },
+      scan: 'Scan the QR or copy the code', salin: 'Copy code', tersalin: 'Copied ✓', klaim: 'Claim my gift',
+      cara: 'Tap the button above and fill in your birth details. The code is already filled in.',
+      kaki: 'Chart arrives by email in ±15 min · ebook within 7 days'
+    },
+    zh: {
+      title: '有一份礼物给您 · Bukan Ramalan', ajakan: '有一份礼物给您', untuk: '致', ketuk: '请轻点信封',
+      aria: '打开信封', tanpaNama: '您', salam: function (n) { return n + '，您好：'; },
+      p1: '这是一份小礼物：一本专门为您撰写的 Life Blueprint 电子书，来自您自己的紫微斗数命盘。',
+      p2: '这不是算命，而是一张认识自己的小地图。希望它成为您温暖的陪伴。',
+      d1: '命盘 + 专属电子书', d2: function (t) { return t + ' 个专题深读'; },
+      scan: '扫码或复制兑换码', salin: '复制兑换码', tersalin: '已复制 ✓', klaim: '领取我的礼物',
+      cara: '点击上方按钮，填写出生资料，兑换码已自动填好。',
+      kaki: '命盘约15分钟内寄到邮箱 · 电子书7天内寄出'
+    }
+  }[lang];
+
+  var $ = function (id) { return document.getElementById(id); };
+  document.documentElement.lang = lang === 'zh' ? 'zh' : lang;
+  document.title = T.title;
+  var n = nama || T.tanpaNama;
+  $('t-ajakan').textContent = T.ajakan;
+  $('t-untuk').textContent = T.untuk;
+  $('t-ketuk').textContent = T.ketuk;
+  $('amplop').setAttribute('aria-label', T.aria);
+  $('nama-amplop').textContent = n;
+  $('salam').textContent = T.salam(n);
+  $('p1').textContent = T.p1;
+  $('p2').textContent = T.p2;
+  $('d1').textContent = T.d1;
+  $('d2').textContent = T.d2(t);
+  if (lang === 'zh') $('label-zh').textContent = ' · 礼券';
+  $('scan').textContent = T.scan;
+  $('salin').textContent = T.salin;
+  $('klaim').textContent = T.klaim;
+  $('cara').textContent = T.cara;
+  $('kaki').textContent = T.kaki;
+  if (kode) {
+    $('kode').textContent = kode;
+    $('klaim').href = '/voucher/?k=' + encodeURIComponent(kode) + (lang === 'zh' ? '&lang=zh' : '');
+    // QR → link klaim lengkap (sama dengan QR di gift voucher PNG)
+    var linkKlaim = 'https://bukanramalan.id/voucher/?k=' + encodeURIComponent(kode) + (lang === 'zh' ? '&lang=zh' : '');
+    window.gambarQR = function () {
+      try {
+        var qr = qrcode(0, 'M'); qr.addData(linkKlaim); qr.make();
+        $('qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true })
+          .replace(/fill="black"/g, 'fill="#101630"').replace(/fill="white"/g, 'fill="#fbf7ef"');
+      } catch (e) { $('qr').style.display = 'none'; }
+    };
+    if (window.qrcode) window.gambarQR();
+  } else {
+    $('salin').hidden = true; $('qr').style.display = 'none'; $('scan').style.display = 'none';
+  }
+
+  // bintang latar
+  var box = $('bintang');
+  for (var i = 0; i < 46; i++) {
+    var s = document.createElement('i'); s.className = 'bintang';
+    var r = Math.random() < .8 ? 2 : 3;
+    s.style.cssText = 'width:' + r + 'px;height:' + r + 'px;left:' + (Math.random() * 100) + '%;top:' + (Math.random() * 100) + '%;animation-delay:' + (Math.random() * 4) + 's';
+    box.appendChild(s);
+  }
+
+  function kilau(x, y) {
+    for (var i = 0; i < 26; i++) {
+      var k = document.createElement('i');
+      k.className = 'kilau' + (i % 3 ? ' bintik' : '');
+      var a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 140;
+      k.style.left = x + 'px'; k.style.top = y + 'px';
+      k.style.setProperty('--dx', Math.cos(a) * d + 'px');
+      k.style.setProperty('--dy', (Math.sin(a) * d - 40) + 'px');
+      k.style.animationDelay = (Math.random() * .15) + 's';
+      document.body.appendChild(k);
+      setTimeout(function (el) { el.remove(); }, 1600, k);
+    }
+  }
+
+  var dibuka = false;
+  $('amplop').addEventListener('click', function () {
+    if (dibuka) return; dibuka = true;
+    if (navigator.vibrate) navigator.vibrate(25);
+    var seg = document.querySelector('.segel').getBoundingClientRect();
+    kilau(seg.left + seg.width / 2, seg.top + seg.height / 2);
+    this.classList.add('buka');
+    $('petunjuk').style.opacity = 0;
+    setTimeout(function () { $('tahap1').classList.add('selesai'); }, 1700);
+    setTimeout(function () {
+      $('tahap1').style.display = 'none';
+      $('tahap2').classList.add('muncul');
+      window.scrollTo(0, 0);
+      kilau(window.innerWidth / 2, window.innerHeight * .45);
+    }, 2300);
+  });
+
+  $('salin').addEventListener('click', function () {
+    var btn = this;
+    function ok() { btn.textContent = T.tersalin; setTimeout(function () { btn.textContent = T.salin; }, 1800); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(kode).then(ok, ok);
+    else {
+      var ta = document.createElement('textarea'); ta.value = kode; document.body.appendChild(ta);
+      ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); ok();
+    }
+  });
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" onload="window.gambarQR && window.gambarQR()" onerror="document.getElementById('qr').style.display='none'"></script>
+</body>
+</html>

@@ -315,8 +315,7 @@
 </section>
 
 <script>
-(function () {
-  var q = new URLSearchParams(location.search);
+function mulaiAmplop(q) {
 
   // Amplop CONTOH untuk calon pembeli (contoh=1): isi contoh, tanpa kode asli, ada bar pilih acara.
   var contoh = q.get('contoh') === '1';
@@ -550,6 +549,27 @@
     function ok() { btn.textContent = T.tersalin; setTimeout(function () { btn.textContent = T.salin; }, 1800); }
     salinTeks(kode).then(ok, function () { pilihTeks($('kode')); });
   });
+}
+
+// Link pendek (2026-12-02): /hadiah/?k=ZWDS-GIFT-XXXXX → isi amplop (nama, pengirim, pesan, acara, bahasa, topik)
+// diambil dari sheet Voucher ZWDS lewat Apps Script. Link lama (k + n + …) tetap jalan tanpa ambil data.
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbw9fBm8bFxJrPd_1wmwTh0De0RayxHiTUF0liP-C9VZrX2lw2fdX7HvpkIdmc5IDkCO/exec';
+  var q = new URLSearchParams(location.search);
+  var k = (q.get('k') || '').toUpperCase();
+  if (!/^ZWDS-GIFT-[A-Z0-9]{5}$/.test(k) || q.get('n') || q.get('contoh') === '1') { mulaiAmplop(q); return; }
+  var sudah = false, isi = document.body;
+  isi.style.opacity = '0';
+  var mulai = function (tambahan) {
+    if (sudah) return; sudah = true;
+    if (tambahan) new URLSearchParams(tambahan).forEach(function (v, kunci) { if (kunci !== 'k' && !q.has(kunci)) q.set(kunci, v); });
+    isi.style.transition = 'opacity .4s'; isi.style.opacity = '1';
+    mulaiAmplop(q);
+  };
+  setTimeout(function () { mulai(''); }, 9000);
+  fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ aksi: 'amplop', k: k }) })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { mulai(j && j.ok ? j.isi : ''); }, function () { mulai(''); });
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" onload="window.gambarQR && window.gambarQR()" onerror="document.getElementById('qr').style.display='none'"></script>

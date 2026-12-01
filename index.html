@@ -107,6 +107,13 @@
   .paket .tombol { width: 100%; }
   .addon { margin-top: 22px; background: #fff; border: 1px dashed var(--emas); border-radius: 16px; padding: 18px 22px; font-size: 14px; color: var(--pudar); }
   .addon b { color: var(--navy); font-weight: 500; }
+  .hadiah-kartu { margin-top: 28px; background: var(--navy); color: #fff; border-radius: 20px; padding: 28px 24px; display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+  .hadiah-kartu .ikon { font-size: 44px; line-height: 1; }
+  .hadiah-kartu .teks { flex: 1 1 280px; }
+  .hadiah-kartu h3 { font-size: 24px; margin: 6px 0 6px; }
+  .hadiah-kartu p { margin: 0; font-size: 14px; color: rgba(255,255,255,.8); }
+  .hadiah-kartu .label { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--emas); font-weight: 500; }
+  .hadiah-kartu .aksi-h { display: flex; gap: 10px; flex-wrap: wrap; }
   .harga.dua-kolom { grid-template-columns: 1fr 1fr; max-width: 760px; margin-left: auto; margin-right: auto; margin-top: 32px; }
   @media (max-width: 880px) { .harga.dua-kolom { grid-template-columns: 1fr; } }
 
@@ -194,6 +201,7 @@
       <div class="aksi">
         <a class="tombol emas" href="#harga" data-zh="查看配套">Lihat paket</a>
         <a class="tombol garis" href="#isi" data-zh="看看内容">Intip isinya</a>
+        <a class="tombol garis" href="#hadiah" data-hanya="id">🎁 Buat hadiah</a>
       </div>
       <div class="catat">Bahasa Indonesia · English · <span class="han">中文</span></div>
     </div>
@@ -316,6 +324,19 @@
       </div>
     </div>
     <div class="addon" data-zh="&lt;b&gt;想多读几个专题？&lt;/b&gt; 结账时加选（只选一项）：2 个专题 +Rp100.000 · 3 个专题 +Rp200.000 · 4 个专题 +Rp250.000。"><b>Mau dibahas lebih dari 1 topik?</b> Tambah saat checkout Life Blueprint: 2 topik +Rp100.000 · 3 topik +Rp200.000 · 4 topik +Rp250.000.</div>
+
+    <div class="hadiah-kartu" id="hadiah" data-hanya="id">
+      <div class="ikon">🎁</div>
+      <div class="teks">
+        <div class="label">Gift voucher</div>
+        <h3>Kasih Life Blueprint sebagai hadiah</h3>
+        <p>Buat ulang tahun, Natal, Imlek, atau tanpa alasan. Kamu bayar & tulis pesan, dia dapat amplop digital yang bisa diketuk, lalu isi data lahirnya sendiri. Harganya sama dengan beli untuk diri sendiri, kode berlaku 6 bulan.</p>
+      </div>
+      <div class="aksi-h">
+        <a class="tombol emas" href="/kirim-hadiah/">Kirim hadiah</a>
+        <a class="tombol garis" href="/hadiah/contoh/" target="_blank" rel="noopener">Lihat contoh amplop</a>
+      </div>
+    </div>
 
     <div class="tengah" style="margin-top:64px">
       <div class="kecil-atas" style="color:var(--merah)" data-zh="已经有 Life Blueprint？">Sudah punya Life Blueprint?</div>

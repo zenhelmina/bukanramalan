@@ -410,6 +410,21 @@
   }[lang];
 
   var $ = function (id) { return document.getElementById(id); };
+
+  // Salin teks: cara lama (execCommand) dulu karena jalan di browser dalam aplikasi (IG/WA/Lynk), lalu Clipboard API.
+  function salinTeks(teks) {
+    var berhasil = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = teks; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0'; ta.style.fontSize = '16px';
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, teks.length);
+      berhasil = document.execCommand('copy'); ta.remove();
+    } catch (e) {}
+    if (berhasil) return Promise.resolve();
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(teks);
+    return Promise.reject();
+  }
+  function pilihTeks(el) { try { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {} }
   document.documentElement.lang = lang === 'zh' ? 'zh' : lang;
   document.title = T.title;
   var n = nama || T.tanpaNama;
@@ -533,11 +548,7 @@
   $('salin').addEventListener('click', function () {
     var btn = this;
     function ok() { btn.textContent = T.tersalin; setTimeout(function () { btn.textContent = T.salin; }, 1800); }
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(kode).then(ok, ok);
-    else {
-      var ta = document.createElement('textarea'); ta.value = kode; document.body.appendChild(ta);
-      ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); ok();
-    }
+    salinTeks(kode).then(ok, function () { pilihTeks($('kode')); });
   });
 })();
 </script>

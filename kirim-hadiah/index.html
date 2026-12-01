@@ -81,7 +81,7 @@
   .hasil { background: #fdf7ea; border: 1.5px solid var(--emas); border-radius: 14px; padding: 18px; margin-bottom: 22px; }
   .hasil-judul { font: italic 400 26px/1.2 'Playfair Display', serif; margin: 0 0 8px; }
   .hasil p { margin: 0 0 10px; }
-  .link-box { font: 400 12.5px/1.5 ui-monospace, Menlo, monospace; background: #fff; border: 1px solid var(--garis); border-radius: 10px; padding: 10px 12px; word-break: break-all; max-height: 90px; overflow: auto; margin-bottom: 12px; }
+  .link-box { font: 400 12.5px/1.5 ui-monospace, Menlo, monospace; background: #fff; border: 1px solid var(--garis); border-radius: 10px; padding: 10px 12px; word-break: break-all; -webkit-user-select: all; user-select: all; max-height: 90px; overflow: auto; margin-bottom: 12px; }
   .hasil-tombol { display: grid; gap: 8px; }
   .hasil-tombol .tombol { text-decoration: none; padding: 15px; font-size: 15px; }
   .tombol.wa { background: #1f4d3a; color: #fff; }
@@ -220,6 +220,21 @@
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+
+  // Salin teks: cara lama (execCommand) dulu karena jalan di browser dalam aplikasi (IG/WA/Lynk), lalu Clipboard API.
+  function salinTeks(teks) {
+    var berhasil = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = teks; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0'; ta.style.fontSize = '16px';
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, teks.length);
+      berhasil = document.execCommand('copy'); ta.remove();
+    } catch (e) {}
+    if (berhasil) return Promise.resolve();
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(teks);
+    return Promise.reject();
+  }
+  function pilihTeks(el) { try { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {} }
 
   // Template pesan per acara & bahasa. Pembeli bebas mengubahnya.
   var TEMPLAT = {
@@ -439,8 +454,9 @@
     var teksWA = ({ id: 'Ada hadiah kecil buat kamu 🎁 Buka di sini ya: ', en: 'A little gift for you 🎁 Open it here: ', zh: '有一份小礼物给你 🎁 点这里打开：' })[data.lang] + link;
     $('kirim-wa').href = 'https://wa.me/?text=' + encodeURIComponent(teksWA);
     $('salin-link').onclick = function () {
-      var b = this, ok = function () { b.textContent = 'Tersalin ✓'; setTimeout(function () { b.textContent = 'Salin link'; }, 1800); };
-      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(link).then(ok, ok); else ok();
+      var b = this;
+      salinTeks(link).then(function () { b.textContent = 'Tersalin ✓'; setTimeout(function () { b.textContent = 'Salin link'; }, 1800); },
+        function () { pilihTeks($('link-hasil')); b.textContent = 'Tekan lama link di atas → Salin'; setTimeout(function () { b.textContent = 'Salin link'; }, 4000); });
     };
     $('box-order').hidden = true;
     form.querySelectorAll('.langkah, .bayar').forEach(function (x) { x.hidden = true; });

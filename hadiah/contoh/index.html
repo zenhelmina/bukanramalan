@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contoh amplop hadiah · Bukan Ramalan</title>
+<meta property="og:title" content="Contoh amplop hadiah Life Blueprint 🎁">
+<meta property="og:description" content="Ketuk amplopnya dan lihat hadiah yang akan diterima orang tersayangmu.">
+<!-- bukanramalan.id/hadiah/contoh/[?o=ultah|natal|imlek|klasik][&lang=en|zh] → amplop contoh -->
+<script>
+  var q = new URLSearchParams(location.search); q.set('contoh', '1');
+  location.replace('/hadiah/?' + q.toString());
+</script>
+</head>
+<body style="background:#101630;color:#f6efe2;font-family:system-ui;text-align:center;padding:40px">
+  <a href="/hadiah/?contoh=1" style="color:#d6b26a">Buka contoh amplop</a>
+</body>
+</html>

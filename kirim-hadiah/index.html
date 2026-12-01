@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirim Life Blueprint sebagai hadiah · Bukan Ramalan</title>
+<meta name="description" content="Hadiahkan Life Blueprint dalam amplop digital. Pilih acara, tulis pesan, lihat tampilannya langsung.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Playfair+Display:ital,wght@0,500;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!--
+  Halaman order gift voucher (DRAF 2026-12-01).
+  Pembeli pilih acara + bahasa + nama + pesan (template / ketik sendiri), pratinjau = halaman /hadiah/ asli (p=1).
+  Alur A (2026-12-02): beli di Lynk → kembali ke ?bayar=1 → Order ID + email (cekGift) → Buat amplop (buatGift: kode di sheet Voucher ZWDS + email ke pembeli).
+-->
+<style>
+  :root { --navy: #101630; --navy2: #1c244e; --emas: #d6b26a; --emas-muda: #ecd9ad; --krem: #f6efe2; --kertas: #fbf7ef;
+          --tinta: #28201a; --pudar: #766856; --garis: #e7dcc6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(ellipse 120% 60% at 50% 0%, var(--navy2), var(--navy) 70%) fixed;
+         color: var(--krem); font: 300 15px/1.6 'Poppins', system-ui, sans-serif; }
+  .wadah { max-width: 1000px; margin: 0 auto; padding: 36px 18px 60px; }
+  header { text-align: center; margin-bottom: 28px; }
+  .merek { font: 500 12px/1 'Poppins', sans-serif; letter-spacing: .22em; color: var(--emas); }
+  h1 { font: italic 400 clamp(28px, 6vw, 40px)/1.2 'Playfair Display', serif; margin: 12px 0 8px; }
+  header p { margin: 0 auto; max-width: 520px; color: var(--emas-muda); }
+
+  .tata { display: grid; gap: 28px; grid-template-columns: 1fr; }
+  @media (min-width: 860px) { .tata { grid-template-columns: 1fr 340px; align-items: start; } .pratinjau { position: sticky; top: 20px; } }
+
+  .kartu { background: var(--kertas); color: var(--tinta); border-radius: 18px; padding: 24px 22px; box-shadow: 0 20px 44px rgba(0,0,0,.35); }
+  .langkah + .langkah { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--garis); }
+  .judul { font: 600 13px/1 'Poppins', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #9a7a3c; margin: 0 0 12px; }
+  .judul span { color: var(--pudar); font-weight: 400; letter-spacing: 0; text-transform: none; }
+
+  .acara { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (min-width: 520px) { .acara { grid-template-columns: repeat(4, 1fr); } }
+  .pilih { position: relative; }
+  .pilih input { position: absolute; opacity: 0; }
+  .pilih label { display: block; cursor: pointer; border: 1.5px solid var(--garis); border-radius: 12px; padding: 12px 10px; text-align: center; background: #fff; font-size: 13.5px; font-weight: 500; transition: border-color .2s, box-shadow .2s; }
+  .pilih input:checked + label { border-color: var(--emas); box-shadow: 0 0 0 3px rgba(214,178,106,.25); }
+  .pilih input:focus-visible + label { outline: 2px solid var(--navy); outline-offset: 2px; }
+  .contoh-amplop { display: block; width: 52px; height: 36px; margin: 0 auto 8px; border-radius: 5px; position: relative; overflow: hidden; }
+  .contoh-amplop::before { content: ""; position: absolute; inset: 0 0 45% 0; clip-path: polygon(0 0, 100% 0, 50% 100%); background: rgba(0,0,0,.08); }
+  .contoh-amplop::after { content: attr(data-segel); position: absolute; left: 50%; top: 55%; width: 16px; height: 16px; margin: -8px; border-radius: 50%; display: grid; place-items: center; font: 600 9px/1 'Noto Serif SC', serif; }
+  .ca-klasik { background: #f3e9d6; } .ca-klasik::after { background: #9b2b1f; color: #f3d9c9; }
+  .ca-ultah { background: #f4dfda; } .ca-ultah::after { background: #c9a058; color: #fff7e6; }
+  .ca-natal { background: #1f4d3a; } .ca-natal::after { background: #9b2b1f; color: #f3d9c9; }
+  .ca-imlek { background: #b3261e; } .ca-imlek::after { background: #d1a44c; color: #8f1d17; }
+
+  .bahasa { display: flex; gap: 8px; flex-wrap: wrap; }
+  .bahasa .pilih label { padding: 9px 16px; border-radius: 999px; }
+
+  .baris { display: grid; gap: 14px; grid-template-columns: 1fr; }
+  @media (min-width: 520px) { .baris { grid-template-columns: 1fr 1fr; } }
+  .isian label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+  .isian input, textarea { width: 100%; font: 400 15px/1.5 'Poppins', sans-serif; color: var(--tinta); background: #fff;
+    border: 1.5px solid var(--garis); border-radius: 10px; padding: 11px 13px; }
+  .isian input:focus, textarea:focus { outline: none; border-color: var(--emas); box-shadow: 0 0 0 3px rgba(214,178,106,.2); }
+
+  .templat { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .chip { font: 500 13px/1 'Poppins', sans-serif; border: 1.5px solid var(--garis); background: #fff; color: var(--tinta);
+          border-radius: 999px; padding: 9px 14px; cursor: pointer; }
+  .chip[aria-pressed="true"] { border-color: var(--emas); background: #fbf1dc; }
+  textarea { min-height: 120px; resize: vertical; }
+  .hitung { text-align: right; font-size: 12px; color: var(--pudar); margin-top: 4px; }
+  .hitung.penuh { color: #9b2b1f; }
+
+  .lihat-contoh { display: inline-block; margin-top: 16px; color: var(--emas); font-weight: 500; text-decoration: none;
+                  border: 1px solid rgba(214,178,106,.5); border-radius: 999px; padding: 10px 18px; }
+  .box-order { margin-bottom: 22px; padding-bottom: 20px; border-bottom: 1px solid var(--garis); }
+  .buka-order { width: 100%; text-align: left; font: 500 14px/1.3 'Poppins', sans-serif; color: var(--tinta); background: #fbf1dc;
+                border: 1.5px dashed var(--emas); border-radius: 12px; padding: 13px 14px; cursor: pointer; }
+  .box-order.terbuka .buka-order { display: none; }
+  .box-order.terbuka { background: #fdf7ea; margin: -8px -8px 22px; padding: 16px 16px 18px; border: 1.5px solid var(--emas); border-radius: 14px; }
+  .isi-order .cek { margin-top: 12px; font: 600 14px/1 'Poppins', sans-serif; background: var(--navy); color: var(--emas-muda); border: 0; border-radius: 10px; padding: 13px 18px; cursor: pointer; }
+  .status { margin: 10px 0 0; font-size: 13.5px; min-height: 1em; }
+  .status.ok { color: #2f6b3c; font-weight: 500; } .status.gagal { color: #9b2b1f; }
+  .topik.terkunci .pilih label { opacity: .5; cursor: not-allowed; }
+  .topik.terkunci .pilih input:checked + label { opacity: 1; }
+  .hasil { background: #fdf7ea; border: 1.5px solid var(--emas); border-radius: 14px; padding: 18px; margin-bottom: 22px; }
+  .hasil-judul { font: italic 400 26px/1.2 'Playfair Display', serif; margin: 0 0 8px; }
+  .hasil p { margin: 0 0 10px; }
+  .link-box { font: 400 12.5px/1.5 ui-monospace, Menlo, monospace; background: #fff; border: 1px solid var(--garis); border-radius: 10px; padding: 10px 12px; word-break: break-all; max-height: 90px; overflow: auto; margin-bottom: 12px; }
+  .hasil-tombol { display: grid; gap: 8px; }
+  .hasil-tombol .tombol { text-decoration: none; padding: 15px; font-size: 15px; }
+  .tombol.wa { background: #1f4d3a; color: #fff; }
+  .tombol.garis { background: transparent; color: var(--navy); border: 1.5px solid var(--navy); }
+  .lihat { display: block; width: 100%; margin-top: 12px; font: 500 14px/1 'Poppins', sans-serif; color: var(--navy);
+           background: #fbf1dc; border: 1.5px solid var(--emas); border-radius: 12px; padding: 13px; cursor: pointer; }
+  @media (min-width: 860px) { .lihat { display: none; } }
+  .topik { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (min-width: 520px) { .topik { grid-template-columns: repeat(4, 1fr); } }
+  .topik label b { display: block; font-weight: 600; }
+  .topik label small { display: block; font-size: 12px; color: var(--pudar); font-weight: 400; margin-top: 2px; }
+  .catatan-topik { font-size: 12.5px; color: var(--pudar); margin: 10px 0 0; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 2px 6px; border-top: 1px solid var(--garis); }
+  .total span { font-weight: 500; }
+  .total b { font: 500 24px/1 'Playfair Display', serif; }
+  .info-total { font-size: 12.5px; color: var(--pudar); margin: 0 0 14px; }
+  .bayar { margin-top: 26px; }
+  .tombol { display: block; width: 100%; border: 0; cursor: pointer; text-align: center; font: 600 16px/1 'Poppins', sans-serif;
+            background: linear-gradient(180deg, #e2c27f, var(--emas)); color: var(--navy); padding: 18px; border-radius: 14px; }
+  .tombol:disabled { opacity: .5; cursor: not-allowed; }
+  .tombol.siap { background: var(--navy); color: var(--emas-muda); }
+  .info { font-size: 12.5px; color: var(--pudar); text-align: center; margin: 10px 0 0; }
+
+  .pratinjau h2 { font: 500 13px/1 'Poppins', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--emas); text-align: center; margin: 0 0 12px; }
+  .tab { display: flex; justify-content: center; gap: 6px; margin-bottom: 14px; }
+  .tab button { font: 500 13px/1 'Poppins', sans-serif; color: var(--emas-muda); background: transparent; border: 1px solid rgba(214,178,106,.4);
+                border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+  .tab button[aria-selected="true"] { background: var(--emas); color: var(--navy); border-color: var(--emas); }
+  .hp { width: 300px; height: 620px; margin: 0 auto; border-radius: 34px; padding: 10px; background: #05081a;
+        box-shadow: 0 0 0 1px rgba(214,178,106,.35), 0 26px 50px rgba(0,0,0,.5); }
+  .layar { width: 280px; height: 600px; border-radius: 26px; overflow: hidden; position: relative; background: var(--navy); }
+  .layar iframe { border: 0; width: 375px; height: 804px; transform: scale(.7467); transform-origin: 0 0; position: absolute; top: 0; left: 0; }
+  .petunjuk-hp { text-align: center; font-size: 12.5px; color: var(--emas-muda); margin: 12px 0 0; opacity: .85; }
+</style>
+</head>
+<body>
+<div class="wadah">
+  <header>
+    <div class="merek">BUKAN RAMALAN</div>
+    <h1>Kirim Life Blueprint sebagai hadiah</h1>
+    <p>Penerima buka amplop digital, ketuk, lalu isi data lahirnya sendiri. Kamu tidak perlu tahu jam lahirnya.</p>
+    <a class="lihat-contoh" href="/hadiah/contoh/" target="_blank" rel="noopener">✉️ Coba buka amplop contoh</a>
+  </header>
+
+  <div class="tata">
+    <form class="kartu" id="form" autocomplete="off" onsubmit="return false">
+      <section class="hasil" id="hasil" hidden>
+        <p class="hasil-judul">Amplopmu siap! 🎉</p>
+        <p>Kirim link ini ke <b id="hasil-nama"></b>. Kamu bisa kirim sekarang atau nanti pas hari spesialnya.</p>
+        <div class="link-box" id="link-hasil"></div>
+        <div class="hasil-tombol">
+          <button type="button" class="tombol" id="salin-link">Salin link</button>
+          <a class="tombol wa" id="kirim-wa" target="_blank" rel="noopener">Kirim lewat WhatsApp</a>
+          <a class="tombol garis" id="buka-amplop" target="_blank" rel="noopener">Lihat amplopnya</a>
+        </div>
+        <p class="info">Salinan link juga dikirim ke emailmu. Kode berlaku satu kali.</p>
+      </section>
+
+      <section class="box-order" id="box-order">
+        <button type="button" class="buka-order" id="buka-order" aria-expanded="false">Sudah bayar? Masukkan Order ID Lynk ▾</button>
+        <div class="isi-order" id="isi-order" hidden>
+          <div class="baris">
+            <div class="isian"><label for="ref">Order ID Lynk</label><input id="ref" maxlength="60" placeholder="ada di email dari Lynk"></div>
+            <div class="isian"><label for="email">Email waktu beli</label><input id="email" type="email" maxlength="80" placeholder="nama@email.com"></div>
+          </div>
+          <button type="button" class="cek" id="cek">Cek Order ID</button>
+          <p class="status" id="status-order" role="status"></p>
+        </div>
+      </section>
+      <section class="langkah">
+        <p class="judul">1 · Acara</p>
+        <div class="acara" role="radiogroup" aria-label="Acara">
+          <div class="pilih"><input type="radio" name="o" id="o-klasik" value="" checked><label for="o-klasik"><i class="contoh-amplop ca-klasik" data-segel="紫"></i>Klasik</label></div>
+          <div class="pilih"><input type="radio" name="o" id="o-ultah" value="ultah"><label for="o-ultah"><i class="contoh-amplop ca-ultah" data-segel="壽"></i>Ulang tahun</label></div>
+          <div class="pilih"><input type="radio" name="o" id="o-natal" value="natal"><label for="o-natal"><i class="contoh-amplop ca-natal" data-segel="✦"></i>Natal &amp; Tahun Baru</label></div>
+          <div class="pilih"><input type="radio" name="o" id="o-imlek" value="imlek"><label for="o-imlek"><i class="contoh-amplop ca-imlek" data-segel="福"></i>Imlek</label></div>
+        </div>
+      </section>
+
+      <section class="langkah">
+        <p class="judul">2 · Bahasa ebook &amp; amplop <span>(sesuai bahasa penerima)</span></p>
+        <div class="bahasa" role="radiogroup" aria-label="Bahasa">
+          <div class="pilih"><input type="radio" name="lang" id="l-id" value="id" checked><label for="l-id">Indonesia</label></div>
+          <div class="pilih"><input type="radio" name="lang" id="l-en" value="en"><label for="l-en">English</label></div>
+          <div class="pilih"><input type="radio" name="lang" id="l-zh" value="zh"><label for="l-zh">中文</label></div>
+        </div>
+      </section>
+
+      <section class="langkah">
+        <p class="judul">3 · Nama</p>
+        <div class="baris">
+          <div class="isian"><label for="n">Untuk (nama penerima)</label><input id="n" maxlength="40" placeholder="mis. Mama, Lia, Kak Rina"></div>
+          <div class="isian"><label for="d">Dari (nama kamu)</label><input id="d" maxlength="40" placeholder="mis. Andi"></div>
+        </div>
+      </section>
+
+      <section class="langkah">
+        <p class="judul">4 · Pesan</p>
+        <div class="templat" id="templat"></div>
+        <textarea id="m" maxlength="240" placeholder="Tulis pesanmu di sini…"></textarea>
+        <div class="hitung" id="hitung">0/240</div>
+        <button class="lihat" type="button" onclick="document.querySelector('.pratinjau').scrollIntoView({behavior:'smooth'})">Lihat tampilannya ↓</button>
+      </section>
+
+      <section class="langkah">
+        <p class="judul">5 · Jumlah topik bedah <span>(topiknya dipilih sendiri oleh penerima)</span></p>
+        <div class="topik" role="radiogroup" aria-label="Jumlah topik">
+          <div class="pilih"><input type="radio" name="t" id="t1" value="1" checked><label for="t1"><b>1 topik</b><small>termasuk</small></label></div>
+          <div class="pilih"><input type="radio" name="t" id="t2" value="2"><label for="t2"><b>2 topik</b><small>+Rp100.000</small></label></div>
+          <div class="pilih"><input type="radio" name="t" id="t3" value="3"><label for="t3"><b>3 topik</b><small>+Rp200.000</small></label></div>
+          <div class="pilih"><input type="radio" name="t" id="t4" value="4"><label for="t4"><b>4 topik</b><small>+Rp250.000</small></label></div>
+        </div>
+        <p class="catatan-topik">Pilihan topik: karier, pasangan, hubungan dengan anak, hubungan dengan orang tua.</p>
+      </section>
+
+      <div class="bayar">
+        <div class="total"><span>Total</span><b id="total">Rp500.000</b></div>
+        <p class="info-total" id="info-total">Di halaman pembayaran, pilih add-on yang sama: 1 topik (tanpa add-on).</p>
+        <button class="tombol" id="tombol" type="button">Beli gift voucher</button>
+        <p class="info" id="info"></p>
+      </div>
+    </form>
+
+    <aside class="pratinjau" aria-label="Pratinjau">
+      <h2>Pratinjau</h2>
+      <div class="tab" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="amplop">Amplop</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="surat">Isi surat</button>
+      </div>
+      <div class="hp"><div class="layar"><iframe id="layar" title="Pratinjau amplop" src="../hadiah/?p=1"></iframe></div></div>
+      <p class="petunjuk-hp" id="petunjuk-hp">Ketuk amplop di pratinjau untuk lihat animasinya</p>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  // Template pesan per acara & bahasa. Pembeli bebas mengubahnya.
+  var TEMPLAT = {
+    '': {
+      id: [['Hangat', 'Terima kasih sudah jadi bagian penting di hidupku. Ini hadiah kecil dariku, semoga suka.'],
+           ['Penuh arti', 'Buat kamu yang selalu ada. Semoga hadiah ini bikin kamu makin kenal dan makin sayang sama diri sendiri.']],
+      en: [['Warm', 'Thank you for being such an important part of my life. A little gift from me, I hope you like it.'],
+           ['Heartfelt', 'For someone who is always there. I hope this helps you know and love yourself even more.']],
+      zh: [['温暖', '谢谢你一直是我生命中重要的人。这是我送你的一份小礼物，希望你喜欢。'],
+           ['真心', '送给一直陪在我身边的你。希望这份礼物让你更了解自己，也更爱自己。']]
+    },
+    ultah: {
+      id: [['Hangat', 'Selamat ulang tahun! Semoga tahun ini kamu makin kenal diri sendiri, dan makin sayang sama diri sendiri juga.'],
+           ['Santai', 'Happy birthday! Kali ini aku mau kasih hadiah yang beda dari biasanya. Semoga seru bacanya dan bikin kamu senyum.']],
+      en: [['Warm', 'Happy birthday! I hope this year you get to know yourself better, and love yourself a little more too.'],
+           ['Playful', 'Happy birthday! I wanted to give you something different this time. Hope it is a fun read and makes you smile.']],
+      zh: [['温暖', '生日快乐！愿新的一岁，你更了解自己，也更爱自己。'],
+           ['轻松', '生日快乐！今年想送你一份不一样的礼物，希望你读得开心。']]
+    },
+    natal: {
+      id: [['Hangat', 'Selamat Natal dan Tahun Baru! Hadiah kecil buat nemenin kamu refleksi dan mulai tahun depan dengan lebih mantap.'],
+           ['Terima kasih', 'Merry Christmas! Terima kasih sudah jadi bagian dari tahun ini. Semoga tahun depan lebih baik lagi buat kamu.']],
+      en: [['Warm', 'Merry Christmas and Happy New Year! A little gift to keep you company as you reflect and step into the new year.'],
+           ['Thank you', 'Merry Christmas! Thank you for being part of my year. I hope next year is even better for you.']],
+      zh: [['温暖', '圣诞快乐，新年快乐！送你一份小礼物，陪你回顾这一年，也迎接新的开始。'],
+           ['感谢', '圣诞快乐！谢谢你陪我走过这一年，祝你明年更好。']]
+    },
+    imlek: {
+      id: [['Hangat', 'Gong Xi Fa Cai! Semoga tahun ini penuh rezeki, sehat selalu, dan makin kenal diri sendiri.'],
+           ['Angpao', 'Selamat Tahun Baru Imlek! Angpao kali ini isinya beda: peta kecil buat kenal diri sendiri. Semoga suka.']],
+      en: [['Warm', 'Happy Lunar New Year! Wishing you good fortune, good health, and a deeper understanding of yourself.'],
+           ['Red packet', 'Happy Lunar New Year! This red packet is a little different: a small map to know yourself. Hope you like it.']],
+      zh: [['温暖', '新年快乐，恭喜发财！愿你新的一年福气满满，身体健康，也更了解自己。'],
+           ['红包', '新年快乐！今年的红包有点不一样：一张认识自己的小地图，希望你喜欢。']]
+    }
+  };
+  var LABEL_SENDIRI = { id: 'Tulis sendiri', en: 'Write my own', zh: '自己写' };
+
+  var form = $('form'), ta = $('m'), dipilih = 0, diubah = false, tab = 'amplop', timer;
+
+  // ===== SAMBUNGAN (diisi setelah produk Lynk & Apps Script siap) =====
+  var LINK_LYNK = { id: 'https://lynk.id/zenhelmina/l0qx81kdle2o', zh: '' };  // 中文版 belum ada   // produk Lynk Gift Voucher (Indonesia/English, 中文版)
+  // Web App Apps Script "Form Komplain ZWDS" (Gift.gs): aksi cekGift & buatGift. POST text/plain = tanpa preflight CORS.
+  var API = 'https://script.google.com/macros/s/AKfycbw9fBm8bFxJrPd_1wmwTh0De0RayxHiTUF0liP-C9VZrX2lw2fdX7HvpkIdmc5IDkCO/exec';
+  function api(body) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); });
+  }
+  var q = new URLSearchParams(location.search);
+  var UJI = q.get('uji') === '1';        // mode uji tampilan: Order ID apa pun dianggap sah (2 topik)
+  var bayar = { ok: false, t: 0, ref: '', email: '' };
+  var KUNCI = 'br_kirim_hadiah_v1';
+
+  function simpan() {
+    try {
+      localStorage.setItem(KUNCI, JSON.stringify({ o: nilai('o'), lang: nilai('lang'), t: nilai('t'),
+        n: $('n').value, d: $('d').value, m: ta.value, dipilih: dipilih, diubah: diubah }));
+    } catch (e) {}
+  }
+  function muat() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KUNCI) || 'null'); if (!s) return false;
+      var pilih = function (nama, v) { var el = form.querySelector('input[name="' + nama + '"][value="' + v + '"]'); if (el) el.checked = true; };
+      pilih('o', s.o); pilih('lang', s.lang); pilih('t', s.t);
+      $('n').value = s.n || ''; $('d').value = s.d || ''; ta.value = s.m || '';
+      dipilih = typeof s.dipilih === 'number' ? s.dipilih : 0; diubah = !!s.diubah;
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function nilai(nama) { var el = form.querySelector('input[name="' + nama + '"]:checked'); return el ? el.value : ''; }
+
+  function gambarTemplat() {
+    var o = nilai('o'), lang = nilai('lang'), daftar = TEMPLAT[o][lang], box = $('templat');
+    box.innerHTML = '';
+    daftar.forEach(function (t, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = t[0];
+      b.setAttribute('aria-pressed', String(dipilih === i));
+      b.onclick = function () { dipilih = i; diubah = false; ta.value = t[1]; gambarTemplat(); segarkan(); };
+      box.appendChild(b);
+    });
+    var s = document.createElement('button'); s.type = 'button'; s.className = 'chip'; s.textContent = LABEL_SENDIRI[lang];
+    s.setAttribute('aria-pressed', String(dipilih === -1));
+    s.onclick = function () { dipilih = -1; diubah = true; ta.value = ''; ta.focus(); gambarTemplat(); segarkan(); };
+    box.appendChild(s);
+  }
+
+  // Ganti acara/bahasa: kalau pesan belum diubah sendiri, ikut ganti ke template yang sesuai.
+  function gantiPilihan() {
+    if (!diubah) { if (dipilih < 0) dipilih = 0; ta.value = TEMPLAT[nilai('o')][nilai('lang')][dipilih][1]; }
+    gambarTemplat(); segarkan();
+  }
+
+  function linkPratinjau() {
+    var p = new URLSearchParams();
+    p.set('p', '1');
+    p.set('n', $('n').value.trim() || ({ id: 'Nama Penerima', en: 'Recipient', zh: '收礼人' })[nilai('lang')]);
+    p.set('d', $('d').value.trim() || ({ id: 'Nama Kamu', en: 'Your Name', zh: '您的名字' })[nilai('lang')]);
+    p.set('m', ta.value.trim());
+    if (nilai('o')) p.set('o', nilai('o'));
+    if (nilai('lang') !== 'id') p.set('lang', nilai('lang'));
+    p.set('t', nilai('t'));
+    if (tab === 'surat') p.set('open', '1');
+    return '../hadiah/?' + p.toString();
+  }
+
+  // Harga sama dengan beli biasa. 中文版: paket Rp750rb (add-on topik sama).
+  var TAMBAH = { 1: 0, 2: 100000, 3: 200000, 4: 250000 };
+  function rupiah(x) { return 'Rp' + x.toLocaleString('id-ID'); }
+  function hitungTotal() {
+    var t = +nilai('t'), dasar = nilai('lang') === 'zh' ? 750000 : 500000;
+    $('total').textContent = rupiah(dasar + TAMBAH[t]);
+    $('info-total').textContent = 'Di halaman pembayaran, pilih add-on yang sama: ' +
+      (t === 1 ? '1 topik (tanpa add-on).' : t + ' topik.');
+  }
+
+  function segarkan() {
+    hitungTotal();
+    var n = ta.value.length; $('hitung').textContent = n + '/240'; $('hitung').classList.toggle('penuh', n >= 240);
+    var lengkap = $('n').value.trim() && $('d').value.trim() && ta.value.trim();
+    if (bayar.ok) {
+      $('tombol').textContent = 'Buat amplop';
+      $('tombol').classList.add('siap');
+      $('tombol').disabled = !lengkap;
+      $('info').textContent = lengkap ? 'Cek lagi nama & pesannya. Setelah dibuat, amplop tidak bisa diubah.' : 'Isi nama penerima, nama kamu, dan pesannya dulu ya.';
+      $('info-total').textContent = 'Sudah dibayar: ' + bayar.t + ' topik.';
+    } else {
+      $('tombol').textContent = 'Beli gift voucher · ' + $('total').textContent;
+      $('tombol').classList.remove('siap');
+      $('tombol').disabled = false;
+      $('info').textContent = 'Desainmu tersimpan di HP ini. Setelah bayar, kembali ke halaman ini dan masukkan Order ID.';
+    }
+    simpan();
+    clearTimeout(timer);
+    timer = setTimeout(function () { $('layar').src = linkPratinjau(); }, 350);
+  }
+
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'o' || e.target.name === 'lang') gantiPilihan();
+    else if (e.target.name === 't') segarkan();
+  });
+  $('n').addEventListener('input', segarkan);
+  $('d').addEventListener('input', segarkan);
+  ta.addEventListener('input', function () { diubah = true; if (dipilih !== -1) { dipilih = -1; gambarTemplat(); } segarkan(); });
+
+  document.querySelectorAll('.tab button').forEach(function (b) {
+    b.onclick = function () {
+      tab = b.dataset.tab;
+      document.querySelectorAll('.tab button').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+      $('petunjuk-hp').style.visibility = tab === 'amplop' ? 'visible' : 'hidden';
+      segarkan();
+    };
+  });
+
+  // ----- Order ID -----
+  function bukaOrder() {
+    $('box-order').classList.add('terbuka'); $('isi-order').hidden = false;
+    $('buka-order').setAttribute('aria-expanded', 'true');
+  }
+  $('buka-order').onclick = function () { bukaOrder(); $('ref').focus(); };
+
+  function status(teks, jenis) { var s = $('status-order'); s.textContent = teks; s.className = 'status ' + (jenis || ''); }
+
+  function terimaBayar(t) {
+    bayar.ok = true; bayar.t = t;
+    var el = form.querySelector('input[name="t"][value="' + t + '"]'); if (el) el.checked = true;
+    form.querySelectorAll('input[name="t"]').forEach(function (x) { x.disabled = true; });
+    document.querySelector('.topik').classList.add('terkunci');
+    $('ref').readOnly = true; $('email').readOnly = true; $('cek').hidden = true;
+    status('✓ Order ID cocok · ' + t + ' topik. Sekarang tinggal isi amplopnya, lalu klik "Buat amplop".', 'ok');
+    segarkan();
+  }
+
+  $('cek').onclick = function () {
+    var ref = $('ref').value.trim(), email = $('email').value.trim();
+    if (!ref || !email) { status('Isi Order ID dan email yang dipakai waktu beli.', 'gagal'); return; }
+    bayar.ref = ref; bayar.email = email;
+    if (UJI) { terimaBayar(2); return; }
+    if (!API) { status('Pengecekan Order ID belum aktif (draf).', 'gagal'); return; }
+    status('Mengecek…');
+    api({ aksi: 'cekGift', ref: ref, email: email })
+      .then(function (j) { if (j.ok) terimaBayar(j.t); else status(j.pesan || 'Order ID tidak ditemukan. Cek lagi, atau hubungi kami.', 'gagal'); })
+      .catch(function () { status('Koneksi gagal. Coba lagi sebentar ya.', 'gagal'); });
+  };
+
+  // ----- Tombol bawah: beli (belum bayar) / buat amplop (sudah bayar) -----
+  $('tombol').onclick = function () {
+    if (!bayar.ok) {
+      simpan();
+      var link = LINK_LYNK[nilai('lang') === 'zh' ? 'zh' : 'id'];
+      if (link) location.href = link;
+      else $('info').textContent = 'Draf: link produk Lynk belum dipasang.';
+      return;
+    }
+    var data = { ref: bayar.ref, email: bayar.email, o: nilai('o'), lang: nilai('lang'),
+                 n: $('n').value.trim(), d: $('d').value.trim(), m: ta.value.trim() };
+    $('tombol').disabled = true; $('info').textContent = 'Membuat amplop…';
+    var jadi = function (kode, linkServer) {
+      var p = new URLSearchParams({ k: kode, n: data.n, d: data.d, m: data.m });
+      if (data.o) p.set('o', data.o);
+      if (data.lang !== 'id') p.set('lang', data.lang);
+      if (bayar.t !== 4) p.set('t', String(bayar.t));
+      tampilkanHasil(linkServer || 'https://bukanramalan.id/hadiah/?' + p.toString(), data);
+    };
+    if (UJI) { jadi('ZWDS-GIFT-UJI01'); return; }
+    if (!API) { $('info').textContent = 'Draf: pembuatan kode belum aktif.'; return; }
+    api(Object.assign({ aksi: 'buatGift' }, data))
+      .then(function (j) { if (j.ok) jadi(j.kode, j.link); else { $('info').textContent = j.pesan || 'Gagal membuat amplop.'; $('tombol').disabled = false; } })
+      .catch(function () { $('info').textContent = 'Koneksi gagal. Coba lagi ya.'; $('tombol').disabled = false; });
+  };
+
+  function tampilkanHasil(link, data) {
+    $('hasil').hidden = false;
+    $('hasil-nama').textContent = data.n;
+    $('link-hasil').textContent = link;
+    $('buka-amplop').href = link;
+    var teksWA = ({ id: 'Ada hadiah kecil buat kamu 🎁 Buka di sini ya: ', en: 'A little gift for you 🎁 Open it here: ', zh: '有一份小礼物给你 🎁 点这里打开：' })[data.lang] + link;
+    $('kirim-wa').href = 'https://wa.me/?text=' + encodeURIComponent(teksWA);
+    $('salin-link').onclick = function () {
+      var b = this, ok = function () { b.textContent = 'Tersalin ✓'; setTimeout(function () { b.textContent = 'Salin link'; }, 1800); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(link).then(ok, ok); else ok();
+    };
+    $('box-order').hidden = true;
+    form.querySelectorAll('.langkah, .bayar').forEach(function (x) { x.hidden = true; });
+    try { localStorage.removeItem(KUNCI); } catch (e) {}
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ----- Mulai -----
+  var adaSimpanan = muat();
+  if (!adaSimpanan) {
+    var lq = q.get('lang'); if (lq === 'en' || lq === 'zh') $('l-' + lq).checked = true;
+    var oq = q.get('o'); if (oq && $('o-' + oq)) $('o-' + oq).checked = true;
+    ta.value = TEMPLAT[nilai('o')][nilai('lang')][0][1];
+  }
+  if (q.get('bayar') === '1') bukaOrder();   // link "setelah bayar" di Lynk: ...kirim-hadiah/?bayar=1
+  gambarTemplat(); segarkan();
+})();
+</script>
+</body>
+</html>

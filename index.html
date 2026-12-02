@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400;500;600&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
 <link rel="alternate" hreflang="zh" href="https://bukanramalan.id/?lang=zh">
+<link rel="alternate" hreflang="en" href="https://bukanramalan.id/?lang=en">
 <style>
   :root {
     --navy: #101630; --navy-2: #18204a; --emas: #D6B26A; --emas-muda: #ecd9ad; --krem: #F6EFE2; --kertas: #FBF7EF;
@@ -156,8 +157,9 @@
   .kanan { display: flex; align-items: center; gap: 12px; }
   .bantuan { color: var(--emas-muda); text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 4px; }
   .bantuan:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
-  @media (max-width: 480px) { .kanan { gap: 8px; } .bahasa button { padding: 7px 10px; } }
-  html[lang=zh] [data-hanya=id], html[lang=id] [data-hanya=zh] { display: none !important; }
+  .bahasa .pd { display: none; } .bahasa button { white-space: nowrap; }
+  @media (max-width: 480px) { .kanan { gap: 8px; } .bahasa button { padding: 7px 10px; } .bahasa .pj { display: none; } .bahasa .pd { display: inline; } .logo { white-space: nowrap; } }
+  html[lang=zh] [data-hanya=id], html[lang=id] [data-hanya=zh], html[lang=en] [data-hanya=zh] { display: none !important; }
   html[lang=zh] body { font-family: var(--sans), 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; }
   html[lang=zh] h1, html[lang=zh] h2, html[lang=zh] h3, html[lang=zh] summary, html[lang=zh] .kutip { font-family: var(--serif), var(--han); letter-spacing: .02em; }
   html[lang=zh] .harga.tiga { grid-template-columns: 1.15fr 1fr; max-width: 760px; margin-left: auto; margin-right: auto; }
@@ -184,54 +186,54 @@
 <nav><div class="isi">
   <a class="logo" href="#">Bukan <span>Ramalan</span></a>
   <div class="kanan">
-    <a class="bantuan" href="https://zenhelmina.github.io/order-help/" target="_blank" rel="noopener" data-zh="帮助">Help</a>
+    <a class="bantuan" href="https://zenhelmina.github.io/order-help/" target="_blank" rel="noopener" data-en="Help" data-zh="帮助">Help</a>
     <div class="bahasa" role="group" aria-label="Bahasa / 语言">
-      <button type="button" data-lang="id" aria-pressed="true">Indonesia</button><button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      <button type="button" data-lang="id" aria-pressed="true"><span class="pj">Indonesia</span><span class="pd">ID</span></button><button type="button" data-lang="en" aria-pressed="false"><span class="pj">English</span><span class="pd">EN</span></button><button type="button" data-lang="zh" aria-pressed="false">中文</button>
     </div>
-    <a class="tombol emas" href="#harga" data-zh="订购">Pesan</a>
+    <a class="tombol emas" href="#harga" data-en="Order" data-zh="订购">Pesan</a>
   </div>
 </div></nav>
 
 <header class="hero">
   <div class="isi">
     <div>
-      <div class="kecil-atas" data-zh="紫微斗数 · Zi Wei Dou Shu">Zi Wei Dou Shu · <span class="han">紫微斗數</span></div>
-      <h1 data-zh="从出生日期与时间，&lt;em&gt;读懂您自己&lt;/em&gt;">Peta diri dari <em>tanggal & jam lahirmu</em></h1>
-      <p class="lead" data-zh="Life Blueprint 是一本根据您本人紫微斗数命盘撰写的专属电子书。这不是算命，也不决定命运，而是一张帮助您认识自己、把日子过好的地图。">Life Blueprint adalah ebook pribadi yang disusun dari chart Zi Wei Dou Shu kamu sendiri. Bukan ramalan, bukan penentu nasib. Panduan buat kenal diri dan jalanin hidup sebaik-baiknya.</p>
+      <div class="kecil-atas" data-en="Zi Wei Dou Shu · &lt;span class=&quot;han&quot;&gt;紫微斗數&lt;/span&gt;" data-zh="紫微斗数 · Zi Wei Dou Shu">Zi Wei Dou Shu · <span class="han">紫微斗數</span></div>
+      <h1 data-en="A map of you, from &lt;em&gt;your birth date &amp;amp; time&lt;/em&gt;" data-zh="从出生日期与时间，&lt;em&gt;读懂您自己&lt;/em&gt;">Peta diri dari <em>tanggal & jam lahirmu</em></h1>
+      <p class="lead" data-en="Life Blueprint is a personal ebook written from your own Zi Wei Dou Shu chart. Not a fortune-telling, not a verdict on your fate. A guide to know yourself and live your life as well as you can." data-zh="Life Blueprint 是一本根据您本人紫微斗数命盘撰写的专属电子书。这不是算命，也不决定命运，而是一张帮助您认识自己、把日子过好的地图。">Life Blueprint adalah ebook pribadi yang disusun dari chart Zi Wei Dou Shu kamu sendiri. Bukan ramalan, bukan penentu nasib. Panduan buat kenal diri dan jalanin hidup sebaik-baiknya.</p>
       <div class="aksi">
-        <a class="tombol emas" href="#harga" data-zh="查看配套">Lihat paket</a>
-        <a class="tombol garis" href="#isi" data-zh="看看内容">Intip isinya</a>
-        <a class="tombol garis" href="#hadiah" data-hanya="id">🎁 Buat hadiah</a>
+        <a class="tombol emas" href="#harga" data-en="See packages" data-zh="查看配套">Lihat paket</a>
+        <a class="tombol garis" href="#isi" data-en="Look inside" data-zh="看看内容">Intip isinya</a>
+        <a class="tombol garis" href="#hadiah" data-hanya="id" data-en="🎁 Give as a gift">🎁 Buat hadiah</a>
       </div>
-      <div class="catat">Bahasa Indonesia · English · <span class="han">中文</span></div>
+      <div class="catat" data-en="English · Bahasa Indonesia · &lt;span class=&quot;han&quot;&gt;中文&lt;/span&gt;">Bahasa Indonesia · English · <span class="han">中文</span></div>
     </div>
-    <img class="sampul" src="gambar/ebook.jpg" alt="Sampul dan halaman ebook Life Blueprint" width="700" height="490" data-zh-src="gambar/ebook_zh.jpg" data-zh-alt="Life Blueprint 中文版电子书封面与内页">
+    <img class="sampul" src="gambar/ebook.jpg" alt="Sampul dan halaman ebook Life Blueprint" data-en-alt="Life Blueprint ebook cover and pages" width="700" height="490" data-zh-src="gambar/ebook_zh.jpg" data-zh-alt="Life Blueprint 中文版电子书封面与内页">
   </div>
 </header>
 
 <div class="pita"><div class="isi">
-  <div data-zh="&lt;b&gt;50+&lt;/b&gt;页专属内容"><b>50+</b>halaman personal</div>
-  <div data-zh="&lt;b&gt;12&lt;/b&gt;宫逐一解读"><b>12</b>istana dibaca satu per satu</div>
-  <div data-zh="&lt;b&gt;真太阳时&lt;/b&gt;按您的出生城市计算"><b>Solar time</b>kota lahirmu</div>
-  <div data-zh="&lt;b&gt;约 15 分钟&lt;/b&gt;命盘寄到邮箱"><b>±15 menit</b>chart sampai di email</div>
+  <div data-en="&lt;b&gt;50+&lt;/b&gt;personal pages" data-zh="&lt;b&gt;50+&lt;/b&gt;页专属内容"><b>50+</b>halaman personal</div>
+  <div data-en="&lt;b&gt;12&lt;/b&gt;palaces read one by one" data-zh="&lt;b&gt;12&lt;/b&gt;宫逐一解读"><b>12</b>istana dibaca satu per satu</div>
+  <div data-en="&lt;b&gt;Solar time&lt;/b&gt;of your birth city" data-zh="&lt;b&gt;真太阳时&lt;/b&gt;按您的出生城市计算"><b>Solar time</b>kota lahirmu</div>
+  <div data-en="&lt;b&gt;±15 min&lt;/b&gt;chart in your inbox" data-zh="&lt;b&gt;约 15 分钟&lt;/b&gt;命盘寄到邮箱"><b>±15 menit</b>chart sampai di email</div>
 </div></div>
 
 <section id="kenapa">
   <div class="isi dua">
     <div>
-      <div class="kecil-atas" data-zh="为什么叫 “Bukan Ramalan”（不是算命）">Kenapa “Bukan Ramalan”</div>
-      <h2 style="margin-top:12px" data-zh="地图告诉您地形，走路的仍是您自己。">Peta nunjukin medannya. Yang jalan tetap kamu.</h2>
+      <div class="kecil-atas" data-en="Why “Bukan Ramalan” (Not a Prediction)" data-zh="为什么叫 “Bukan Ramalan”（不是算命）">Kenapa “Bukan Ramalan”</div>
+      <h2 style="margin-top:12px" data-en="The map shows the terrain. You still walk the road." data-zh="地图告诉您地形，走路的仍是您自己。">Peta nunjukin medannya. Yang jalan tetap kamu.</h2>
       <div class="garis-emas"></div>
-      <p data-zh="创办人从父亲那里学习紫微斗数，把它当作人生的指引，而不是命运的判决。这也是每本电子书开篇信里的话：这张命盘不是算命，而是帮助您把人生过好的指引。">Helmina belajar Zi Wei Dou Shu dari papanya sebagai panduan, bukan penentu nasib. Itu juga pesan di surat pembuka setiap ebook: chart ini bukan ramalan, tapi panduan buat jalanin hidup sebaik-baiknya.</p>
-      <p class="kutip" data-zh="“不是算命，是认识自己的地图。”&lt;span class=&quot;han&quot;&gt;Bukan ramalan. Peta diri.&lt;/span&gt;">“Bukan ramalan. Peta diri.”<span class="han">是地图，不是命运</span></p>
+      <p data-en="Helmina learned Zi Wei Dou Shu from her father as a guide, not as something that decides your fate. That is also the message in the opening letter of every ebook: this chart is not a prediction, but a guide to live your life as well as you can." data-zh="创办人从父亲那里学习紫微斗数，把它当作人生的指引，而不是命运的判决。这也是每本电子书开篇信里的话：这张命盘不是算命，而是帮助您把人生过好的指引。">Helmina belajar Zi Wei Dou Shu dari papanya sebagai panduan, bukan penentu nasib. Itu juga pesan di surat pembuka setiap ebook: chart ini bukan ramalan, tapi panduan buat jalanin hidup sebaik-baiknya.</p>
+      <p class="kutip" data-en="“Not a prediction. A map of you.”&lt;span class=&quot;han&quot;&gt;是地图，不是命运&lt;/span&gt;" data-zh="“不是算命，是认识自己的地图。”&lt;span class=&quot;han&quot;&gt;Bukan ramalan. Peta diri.&lt;/span&gt;">“Bukan ramalan. Peta diri.”<span class="han">是地图，不是命运</span></p>
     </div>
     <div class="solar">
-      <div class="kecil-atas" style="color:var(--merah)" data-zh="常被忽略的一点">Yang sering kelewat</div>
-      <h3 style="font-size:22px;margin:8px 0 4px;color:var(--navy)" data-zh="出生证明上的时间 ≠ 太阳时">Jam di akta ≠ jam matahari</h3>
-      <p style="font-size:14px;color:var(--pudar);margin:0 0 8px" data-zh="出生证明上的时间按时区计算，紫微斗数则按出生城市的太阳位置。举例（示例数据，并非任何人的资料）：">Jam di akta ikut zona waktu. Zi Wei Dou Shu ikut posisi matahari di kota lahirmu. Contoh (data contoh, bukan punya siapa-siapa):</p>
-      <div class="baris"><small data-zh="出生于棉兰，出生证明上的时间">Lahir di Medan, jam di akta</small><span class="jam">09.10</span></div>
-      <div class="baris"><small data-zh="棉兰的真太阳时">Solar time Medan</small><span class="jam emas">08.35</span></div>
-      <p style="font-size:14px;color:var(--pudar);margin:12px 0 0" data-zh="这个差距足以让命宫移位，所以您的命盘一律按出生城市计算。">Bedanya cukup buat memindahkan Istana Diri. Karena itu chart kamu selalu dihitung dari kota lahir.</p>
+      <div class="kecil-atas" style="color:var(--merah)" data-en="Often overlooked" data-zh="常被忽略的一点">Yang sering kelewat</div>
+      <h3 style="font-size:22px;margin:8px 0 4px;color:var(--navy)" data-en="Clock time ≠ solar time" data-zh="出生证明上的时间 ≠ 太阳时">Jam di akta ≠ jam matahari</h3>
+      <p style="font-size:14px;color:var(--pudar);margin:0 0 8px" data-en="The time on a birth certificate follows the time zone. Zi Wei Dou Shu follows the sun’s position over your birth city. Example (sample data, not anyone’s real chart):" data-zh="出生证明上的时间按时区计算，紫微斗数则按出生城市的太阳位置。举例（示例数据，并非任何人的资料）：">Jam di akta ikut zona waktu. Zi Wei Dou Shu ikut posisi matahari di kota lahirmu. Contoh (data contoh, bukan punya siapa-siapa):</p>
+      <div class="baris"><small data-en="Born in Medan, certificate time" data-zh="出生于棉兰，出生证明上的时间">Lahir di Medan, jam di akta</small><span class="jam">09.10</span></div>
+      <div class="baris"><small data-en="Medan solar time" data-zh="棉兰的真太阳时">Solar time Medan</small><span class="jam emas">08.35</span></div>
+      <p style="font-size:14px;color:var(--pudar);margin:12px 0 0" data-en="That difference can be enough to move your Life Palace. That is why your chart is always calculated from your birth city." data-zh="这个差距足以让命宫移位，所以您的命盘一律按出生城市计算。">Bedanya cukup buat memindahkan Istana Diri. Karena itu chart kamu selalu dihitung dari kota lahir.</p>
     </div>
   </div>
 </section>
@@ -239,26 +241,26 @@
 <section id="isi" class="krem">
   <div class="isi">
     <div class="tengah">
-      <div class="kecil-atas" style="color:var(--merah)" data-zh="Life Blueprint 的内容">Isi Life Blueprint</div>
-      <h2 style="margin-top:12px" data-zh="一本书，只为您的命盘而写">Satu buku, khusus dari chart kamu</h2>
+      <div class="kecil-atas" style="color:var(--merah)" data-en="Inside Life Blueprint" data-zh="Life Blueprint 的内容">Isi Life Blueprint</div>
+      <h2 style="margin-top:12px" data-en="One book, written from your chart" data-zh="一本书，只为您的命盘而写">Satu buku, khusus dari chart kamu</h2>
       <div class="garis-emas"></div>
     </div>
     <div class="grid-isi">
-      <div class="kartu-isi" data-zh="&lt;div class=&quot;no&quot;&gt;01&lt;/div&gt;&lt;h3&gt;开篇信&lt;/h3&gt;&lt;p&gt;开篇的话：这张命盘是指引，不是命运的判决。&lt;/p&gt;"><div class="no">01</div><h3>Surat dari Helmina</h3><p>Pesan pembuka: chart ini panduan, bukan penentu nasib.</p></div>
-      <div class="kartu-isi" data-zh="&lt;div class=&quot;no&quot;&gt;02&lt;/div&gt;&lt;h3&gt;紫微斗数 + 八字&lt;/h3&gt;&lt;p&gt;按您出生城市的真太阳时计算。&lt;/p&gt;"><div class="no">02</div><h3>Zi Wei Dou Shu + BaZi</h3><p>Dihitung pakai solar time kota lahir kamu.</p></div>
-      <div class="kartu-isi" data-zh="&lt;div class=&quot;no&quot;&gt;03&lt;/div&gt;&lt;h3&gt;人生十二宫&lt;/h3&gt;&lt;p&gt;命宫、夫妻、事业、财帛，一直到父母宫，逐一解读。&lt;/p&gt;"><div class="no">03</div><h3>12 istana</h3><p>Diri, pasangan, karier, keuangan, sampai orang tua, dibaca satu per satu.</p></div>
-      <div class="kartu-isi" data-zh="&lt;div class=&quot;no&quot;&gt;04&lt;/div&gt;&lt;h3&gt;十年大限&lt;/h3&gt;&lt;p&gt;每十年，成为您人生“主舞台”的宫位就会转换。&lt;/p&gt;"><div class="no">04</div><h3>Siklus 10 tahun</h3><p><span class="han">大限</span> dà xiàn: tiap 10 tahun, istana yang jadi “panggung” kamu berganti.</p></div>
-      <div class="kartu-isi" data-zh="&lt;div class=&quot;no&quot;&gt;05&lt;/div&gt;&lt;h3&gt;2027 年&lt;/h3&gt;&lt;p&gt;根据您的命盘看全年重点，另附 12 个月心记页，供您自己书写。&lt;/p&gt;"><div class="no">05</div><h3>Tahun 2027</h3><p>Gambaran setahun dari chart kamu, plus jurnal 12 bulan buat diisi sendiri.</p></div>
-      <div class="kartu-isi" data-zh="&lt;div class=&quot;no&quot;&gt;06&lt;/div&gt;&lt;h3&gt;专题深读&lt;/h3&gt;&lt;p&gt;事业、伴侣、与子女或与父母的关系。从 1 个专题开始，最多 4 个。&lt;/p&gt;"><div class="no">06</div><h3>Topik bedah khusus</h3><p>Karier, pasangan, hubungan dengan anak, atau dengan orang tua. Mulai 1 topik, bisa sampai 4.</p></div>
-      <div class="kartu-isi" data-zh="&lt;div class=&quot;no&quot;&gt;07&lt;/div&gt;&lt;h3&gt;完整命盘&lt;/h3&gt;&lt;p&gt;您的紫微斗数命盘（含农历日期）也会寄到您的邮箱。&lt;/p&gt;"><div class="no">07</div><h3>Chart lengkap</h3><p>Chart Zi Wei Dou Shu kamu, termasuk tanggal lunar, juga dikirim ke email.</p></div>
-      <div class="kartu-isi" data-zh="&lt;div class=&quot;no&quot;&gt;08&lt;/div&gt;&lt;h3&gt;PDF 方便保存&lt;/h3&gt;&lt;p&gt;可以在手机上阅读、保存或打印。&lt;/p&gt;"><div class="no">08</div><h3>PDF siap simpan</h3><p>Bisa dibaca di HP, disimpan, atau dicetak.</p></div>
+      <div class="kartu-isi" data-en="&lt;div class=&quot;no&quot;&gt;01&lt;/div&gt;&lt;h3&gt;A letter from Helmina&lt;/h3&gt;&lt;p&gt;An opening note: this chart is a guide, not a verdict on your fate.&lt;/p&gt;" data-zh="&lt;div class=&quot;no&quot;&gt;01&lt;/div&gt;&lt;h3&gt;开篇信&lt;/h3&gt;&lt;p&gt;开篇的话：这张命盘是指引，不是命运的判决。&lt;/p&gt;"><div class="no">01</div><h3>Surat dari Helmina</h3><p>Pesan pembuka: chart ini panduan, bukan penentu nasib.</p></div>
+      <div class="kartu-isi" data-en="&lt;div class=&quot;no&quot;&gt;02&lt;/div&gt;&lt;h3&gt;Zi Wei Dou Shu + BaZi&lt;/h3&gt;&lt;p&gt;Calculated with the solar time of your birth city.&lt;/p&gt;" data-zh="&lt;div class=&quot;no&quot;&gt;02&lt;/div&gt;&lt;h3&gt;紫微斗数 + 八字&lt;/h3&gt;&lt;p&gt;按您出生城市的真太阳时计算。&lt;/p&gt;"><div class="no">02</div><h3>Zi Wei Dou Shu + BaZi</h3><p>Dihitung pakai solar time kota lahir kamu.</p></div>
+      <div class="kartu-isi" data-en="&lt;div class=&quot;no&quot;&gt;03&lt;/div&gt;&lt;h3&gt;12 palaces&lt;/h3&gt;&lt;p&gt;Self, partner, career, wealth, all the way to parents, read one by one.&lt;/p&gt;" data-zh="&lt;div class=&quot;no&quot;&gt;03&lt;/div&gt;&lt;h3&gt;人生十二宫&lt;/h3&gt;&lt;p&gt;命宫、夫妻、事业、财帛，一直到父母宫，逐一解读。&lt;/p&gt;"><div class="no">03</div><h3>12 istana</h3><p>Diri, pasangan, karier, keuangan, sampai orang tua, dibaca satu per satu.</p></div>
+      <div class="kartu-isi" data-en="&lt;div class=&quot;no&quot;&gt;04&lt;/div&gt;&lt;h3&gt;10-year cycles&lt;/h3&gt;&lt;p&gt;&lt;span class=&quot;han&quot;&gt;大限&lt;/span&gt; dà xiàn: every 10 years, the palace that becomes your “stage” changes.&lt;/p&gt;" data-zh="&lt;div class=&quot;no&quot;&gt;04&lt;/div&gt;&lt;h3&gt;十年大限&lt;/h3&gt;&lt;p&gt;每十年，成为您人生“主舞台”的宫位就会转换。&lt;/p&gt;"><div class="no">04</div><h3>Siklus 10 tahun</h3><p><span class="han">大限</span> dà xiàn: tiap 10 tahun, istana yang jadi “panggung” kamu berganti.</p></div>
+      <div class="kartu-isi" data-en="&lt;div class=&quot;no&quot;&gt;05&lt;/div&gt;&lt;h3&gt;The year 2027&lt;/h3&gt;&lt;p&gt;An overview of the year from your chart, plus a 12-month journal to fill in yourself.&lt;/p&gt;" data-zh="&lt;div class=&quot;no&quot;&gt;05&lt;/div&gt;&lt;h3&gt;2027 年&lt;/h3&gt;&lt;p&gt;根据您的命盘看全年重点，另附 12 个月心记页，供您自己书写。&lt;/p&gt;"><div class="no">05</div><h3>Tahun 2027</h3><p>Gambaran setahun dari chart kamu, plus jurnal 12 bulan buat diisi sendiri.</p></div>
+      <div class="kartu-isi" data-en="&lt;div class=&quot;no&quot;&gt;06&lt;/div&gt;&lt;h3&gt;Deep-dive topics&lt;/h3&gt;&lt;p&gt;Career, partner, relationship with children, or with parents. Start with 1 topic, up to 4.&lt;/p&gt;" data-zh="&lt;div class=&quot;no&quot;&gt;06&lt;/div&gt;&lt;h3&gt;专题深读&lt;/h3&gt;&lt;p&gt;事业、伴侣、与子女或与父母的关系。从 1 个专题开始，最多 4 个。&lt;/p&gt;"><div class="no">06</div><h3>Topik bedah khusus</h3><p>Karier, pasangan, hubungan dengan anak, atau dengan orang tua. Mulai 1 topik, bisa sampai 4.</p></div>
+      <div class="kartu-isi" data-en="&lt;div class=&quot;no&quot;&gt;07&lt;/div&gt;&lt;h3&gt;Full chart&lt;/h3&gt;&lt;p&gt;Your Zi Wei Dou Shu chart, including your lunar date, also sent to your email.&lt;/p&gt;" data-zh="&lt;div class=&quot;no&quot;&gt;07&lt;/div&gt;&lt;h3&gt;完整命盘&lt;/h3&gt;&lt;p&gt;您的紫微斗数命盘（含农历日期）也会寄到您的邮箱。&lt;/p&gt;"><div class="no">07</div><h3>Chart lengkap</h3><p>Chart Zi Wei Dou Shu kamu, termasuk tanggal lunar, juga dikirim ke email.</p></div>
+      <div class="kartu-isi" data-en="&lt;div class=&quot;no&quot;&gt;08&lt;/div&gt;&lt;h3&gt;PDF to keep&lt;/h3&gt;&lt;p&gt;Read it on your phone, save it, or print it.&lt;/p&gt;" data-zh="&lt;div class=&quot;no&quot;&gt;08&lt;/div&gt;&lt;h3&gt;PDF 方便保存&lt;/h3&gt;&lt;p&gt;可以在手机上阅读、保存或打印。&lt;/p&gt;"><div class="no">08</div><h3>PDF siap simpan</h3><p>Bisa dibaca di HP, disimpan, atau dicetak.</p></div>
     </div>
     <div class="halaman">
-      <figure><img src="gambar/bab1.jpg" alt="Halaman bab gambaran hidup" loading="lazy" width="360" height="511"><figcaption data-zh="人生总览">Gambaran hidup</figcaption></figure>
-      <figure><img src="gambar/bab2.jpg" alt="Halaman bab 12 istana" loading="lazy" width="360" height="511"><figcaption data-zh="人生十二宫">12 istana</figcaption></figure>
-      <figure><img src="gambar/bab3.jpg" alt="Halaman bab siklus 10 tahun" loading="lazy" width="360" height="511"><figcaption data-zh="十年大限">Siklus 10 tahun</figcaption></figure>
-      <figure><img src="gambar/bab4.jpg" alt="Halaman bab Zi Wei Dou Shu dan BaZi" loading="lazy" width="360" height="511"><figcaption data-zh="紫微 × 八字">Zi Wei × BaZi</figcaption></figure>
-      <figure><img src="gambar/bab6.jpg" alt="Halaman bab tahun 2027" loading="lazy" width="360" height="511"><figcaption data-zh="2027 年">Tahun 2027</figcaption></figure>
+      <figure><img src="gambar/bab1.jpg" alt="Halaman bab gambaran hidup" loading="lazy" width="360" height="511"><figcaption data-en="Life overview" data-zh="人生总览">Gambaran hidup</figcaption></figure>
+      <figure><img src="gambar/bab2.jpg" alt="Halaman bab 12 istana" loading="lazy" width="360" height="511"><figcaption data-en="12 palaces" data-zh="人生十二宫">12 istana</figcaption></figure>
+      <figure><img src="gambar/bab3.jpg" alt="Halaman bab siklus 10 tahun" loading="lazy" width="360" height="511"><figcaption data-en="10-year cycles" data-zh="十年大限">Siklus 10 tahun</figcaption></figure>
+      <figure><img src="gambar/bab4.jpg" alt="Halaman bab Zi Wei Dou Shu dan BaZi" loading="lazy" width="360" height="511"><figcaption data-en="Zi Wei × BaZi" data-zh="紫微 × 八字">Zi Wei × BaZi</figcaption></figure>
+      <figure><img src="gambar/bab6.jpg" alt="Halaman bab tahun 2027" loading="lazy" width="360" height="511"><figcaption data-en="The year 2027" data-zh="2027 年">Tahun 2027</figcaption></figure>
     </div>
   </div>
 </section>
@@ -266,14 +268,14 @@
 <section id="cara">
   <div class="isi">
     <div class="tengah">
-      <div class="kecil-atas" style="color:var(--merah)" data-zh="订购方式">Cara pesan</div>
-      <h2 style="margin-top:12px" data-zh="三个步骤，全部在线完成">Tiga langkah, semuanya online</h2>
+      <div class="kecil-atas" style="color:var(--merah)" data-en="How to order" data-zh="订购方式">Cara pesan</div>
+      <h2 style="margin-top:12px" data-en="Three steps, all online" data-zh="三个步骤，全部在线完成">Tiga langkah, semuanya online</h2>
       <div class="garis-emas"></div>
     </div>
     <div class="langkah">
-      <div data-zh="&lt;h3&gt;选择配套并付款&lt;/h3&gt;通过 Lynk 付款，Order ID 会寄到您的邮箱。"><h3>Pilih paket & bayar</h3>Pembayaran lewat Lynk. Order ID-nya dikirim ke email kamu.</div>
-      <div data-zh="&lt;h3&gt;填写出生资料&lt;/h3&gt;在订单表格填写出生日期、时间和城市。不确定时间？选择“大概”，我们会寄给您核对时间的指引。"><h3>Isi data lahir</h3>Tanggal, jam, dan kota lahir di form order. Nggak yakin jamnya? Pilih “perkiraan”, nanti dapat panduan cek jam.</div>
-      <div data-zh="&lt;h3&gt;邮箱收取&lt;/h3&gt;命盘约 15 分钟寄到，Life Blueprint 电子书最迟 7 天内寄出。"><h3>Terima di email</h3>Chart datang ±15 menit. Ebook Life Blueprint menyusul paling lambat 7 hari.</div>
+      <div data-en="&lt;h3&gt;Choose a package &amp;amp; pay&lt;/h3&gt;Payment via Lynk. Your Order ID is sent to your email." data-zh="&lt;h3&gt;选择配套并付款&lt;/h3&gt;通过 Lynk 付款，Order ID 会寄到您的邮箱。"><h3>Pilih paket & bayar</h3>Pembayaran lewat Lynk. Order ID-nya dikirim ke email kamu.</div>
+      <div data-en="&lt;h3&gt;Fill in your birth details&lt;/h3&gt;Date, time and city of birth in the order form (the form is in Indonesian; choose English as the ebook language). Not sure of the time? Choose “estimate” and you will get a guide to check it." data-zh="&lt;h3&gt;填写出生资料&lt;/h3&gt;在订单表格填写出生日期、时间和城市。不确定时间？选择“大概”，我们会寄给您核对时间的指引。"><h3>Isi data lahir</h3>Tanggal, jam, dan kota lahir di form order. Nggak yakin jamnya? Pilih “perkiraan”, nanti dapat panduan cek jam.</div>
+      <div data-en="&lt;h3&gt;Receive it by email&lt;/h3&gt;Your chart arrives in about 15 minutes. The Life Blueprint ebook follows within 7 days." data-zh="&lt;h3&gt;邮箱收取&lt;/h3&gt;命盘约 15 分钟寄到，Life Blueprint 电子书最迟 7 天内寄出。"><h3>Terima di email</h3>Chart datang ±15 menit. Ebook Life Blueprint menyusul paling lambat 7 hari.</div>
     </div>
   </div>
 </section>
@@ -281,90 +283,90 @@
 <section id="harga" class="krem">
   <div class="isi">
     <div class="tengah">
-      <div class="kecil-atas" style="color:var(--merah)" data-zh="配套">Paket</div>
-      <h2 style="margin-top:12px" data-zh="选择适合您的版本">Pilih yang pas buat kamu</h2>
+      <div class="kecil-atas" style="color:var(--merah)" data-en="Packages" data-zh="配套">Paket</div>
+      <h2 style="margin-top:12px" data-en="Choose what suits you" data-zh="选择适合您的版本">Pilih yang pas buat kamu</h2>
       <div class="garis-emas"></div>
     </div>
     <div class="harga tiga">
       <div class="paket" data-hanya="id">
-        <div class="label">Kerjakan sendiri</div>
-        <h3>Chart saja</h3>
+        <div class="label" data-en="Do it yourself">Kerjakan sendiri</div>
+        <h3 data-en="Chart only">Chart saja</h3>
         <div class="rp">Rp50.000</div>
         <ul>
-          <li>Chart Zi Wei Dou Shu (solar time)</li>
-          <li>Prompt AI untuk kamu tanyakan sendiri ke ChatGPT / Claude / Gemini</li>
-          <li>Dikirim ke email ±15 menit</li>
+          <li data-en="Zi Wei Dou Shu chart (solar time)">Chart Zi Wei Dou Shu (solar time)</li>
+          <li data-en="AI prompt to ask ChatGPT / Claude / Gemini yourself">Prompt AI untuk kamu tanyakan sendiri ke ChatGPT / Claude / Gemini</li>
+          <li data-en="Sent to your email in about 15 minutes">Dikirim ke email ±15 menit</li>
         </ul>
-        <a class="tombol gelap" href="https://lynk.id/zenhelmina/2oe5o81er85w" target="_blank" rel="noopener">Pesan chart</a>
+        <a class="tombol gelap" href="https://lynk.id/zenhelmina/2oe5o81er85w" target="_blank" rel="noopener" data-en="Order chart">Pesan chart</a>
       </div>
       <div class="paket utama" id="kartu-lb">
-        <div class="label" data-zh="印尼文 / 英文版">Paling lengkap</div>
+        <div class="label" data-en="Most complete" data-zh="印尼文 / 英文版">Paling lengkap</div>
         <h3>Life Blueprint</h3>
         <div class="rp"><span class="promo"><s class="coret">Rp500.000</s> Rp250.000</span><span class="normal">Rp500.000</span></div>
-        <div class="catatan-promo promo" data-zh="促销价至 11 月 30 日，12 月 1 日起 Rp500.000">Harga promo sampai 30 Nov, mulai 1 Des Rp500.000</div>
+        <div class="catatan-promo promo" data-en="Promo price until 30 Nov, from 1 Dec Rp500,000" data-zh="促销价至 11 月 30 日，12 月 1 日起 Rp500.000">Harga promo sampai 30 Nov, mulai 1 Des Rp500.000</div>
         <ul>
-          <li data-zh="命盘 + 50 多页专属电子书">Chart + ebook pribadi 50+ halaman</li>
-          <li data-zh="十二宫、十年大限、紫微 × 八字">12 istana, siklus 10 tahun, Zi Wei × BaZi</li>
-          <li data-zh="2027 年篇章 + 12 个月心记页">Bab 2027 + jurnal 12 bulan</li>
-          <li data-zh="1 个专题深读">1 topik bedah khusus</li>
-          <li data-zh="印尼文或英文">Bahasa Indonesia atau English</li>
+          <li data-en="Chart + personal ebook, 50+ pages" data-zh="命盘 + 50 多页专属电子书">Chart + ebook pribadi 50+ halaman</li>
+          <li data-en="12 palaces, 10-year cycles, Zi Wei × BaZi" data-zh="十二宫、十年大限、紫微 × 八字">12 istana, siklus 10 tahun, Zi Wei × BaZi</li>
+          <li data-en="2027 chapter + 12-month journal" data-zh="2027 年篇章 + 12 个月心记页">Bab 2027 + jurnal 12 bulan</li>
+          <li data-en="1 deep-dive topic" data-zh="1 个专题深读">1 topik bedah khusus</li>
+          <li data-en="In English or Indonesian" data-zh="印尼文或英文">Bahasa Indonesia atau English</li>
         </ul>
-        <a class="tombol emas" id="tombol-lb" href="https://lynk.id/zenhelmina/jpw2lojp2k27" target="_blank" rel="noopener" data-zh="订购印尼文 / 英文版">Pesan Life Blueprint</a>
+        <a class="tombol emas" id="tombol-lb" href="https://lynk.id/zenhelmina/jpw2lojp2k27" target="_blank" rel="noopener" data-en="Order Life Blueprint" data-zh="订购印尼文 / 英文版">Pesan Life Blueprint</a>
       </div>
       <div class="paket" id="kartu-zh">
         <div class="label han" style="letter-spacing:.1em">中文版</div>
-        <h3 data-zh="Life Blueprint 中文版">Life Blueprint Mandarin</h3>
+        <h3 data-en="Life Blueprint in Chinese" data-zh="Life Blueprint 中文版">Life Blueprint Mandarin</h3>
         <div class="rp">Rp750.000</div>
         <ul>
-          <li data-zh="内容与 Life Blueprint 相同">Isi sama dengan Life Blueprint</li>
-          <li data-zh="全书简体中文，邮件与命盘也是中文">Ditulis dalam huruf Mandarin sederhana (<span class="han">简体</span>)</li>
-          <li data-zh="适合习惯阅读中文的父母或家人">Pas buat orang tua atau keluarga yang lebih nyaman baca Mandarin</li>
+          <li data-en="Same content as Life Blueprint" data-zh="内容与 Life Blueprint 相同">Isi sama dengan Life Blueprint</li>
+          <li data-en="Written in Simplified Chinese (&lt;span class=&quot;han&quot;&gt;简体&lt;/span&gt;)" data-zh="全书简体中文，邮件与命盘也是中文">Ditulis dalam huruf Mandarin sederhana (<span class="han">简体</span>)</li>
+          <li data-en="Ideal for parents or family who prefer reading Chinese" data-zh="适合习惯阅读中文的父母或家人">Pas buat orang tua atau keluarga yang lebih nyaman baca Mandarin</li>
         </ul>
-        <a class="tombol gelap" id="tombol-zh" href="https://lynk.id/zenhelmina/rleqo022my3p" target="_blank" rel="noopener" data-zh="订购中文版">Pesan 中文版</a>
+        <a class="tombol gelap" id="tombol-zh" href="https://lynk.id/zenhelmina/rleqo022my3p" target="_blank" rel="noopener" data-en="Order 中文版" data-zh="订购中文版">Pesan 中文版</a>
       </div>
     </div>
-    <div class="addon" data-zh="&lt;b&gt;想多读几个专题？&lt;/b&gt; 结账时加选（只选一项）：2 个专题 +Rp100.000 · 3 个专题 +Rp200.000 · 4 个专题 +Rp250.000。"><b>Mau dibahas lebih dari 1 topik?</b> Tambah saat checkout Life Blueprint: 2 topik +Rp100.000 · 3 topik +Rp200.000 · 4 topik +Rp250.000.</div>
+    <div class="addon" data-en="&lt;b&gt;Want more than 1 topic?&lt;/b&gt; Add at Life Blueprint checkout: 2 topics +Rp100,000 · 3 topics +Rp200,000 · 4 topics +Rp250,000." data-zh="&lt;b&gt;想多读几个专题？&lt;/b&gt; 结账时加选（只选一项）：2 个专题 +Rp100.000 · 3 个专题 +Rp200.000 · 4 个专题 +Rp250.000。"><b>Mau dibahas lebih dari 1 topik?</b> Tambah saat checkout Life Blueprint: 2 topik +Rp100.000 · 3 topik +Rp200.000 · 4 topik +Rp250.000.</div>
 
     <div class="hadiah-kartu" id="hadiah" data-hanya="id">
       <div class="ikon">🎁</div>
-      <div class="teks">
+      <div class="teks" data-en="&lt;div class=&quot;label&quot;&gt;Gift voucher&lt;/div&gt;&lt;h3&gt;Give Life Blueprint as a gift&lt;/h3&gt;&lt;p&gt;For a birthday, Christmas, Chinese New Year, or no reason at all. You pay &amp;amp; write a message; they get a digital envelope to tap open, then fill in their own birth details. Same price as buying for yourself, the code is valid for 6 months.&lt;/p&gt;">
         <div class="label">Gift voucher</div>
         <h3>Kasih Life Blueprint sebagai hadiah</h3>
         <p>Buat ulang tahun, Natal, Imlek, atau tanpa alasan. Kamu bayar & tulis pesan, dia dapat amplop digital yang bisa diketuk, lalu isi data lahirnya sendiri. Harganya sama dengan beli untuk diri sendiri, kode berlaku 6 bulan.</p>
       </div>
       <div class="aksi-h">
-        <a class="tombol emas" href="/kirim-hadiah/">Kirim hadiah</a>
-        <a class="tombol garis" href="/hadiah/contoh/" target="_blank" rel="noopener">Lihat contoh amplop</a>
+        <a class="tombol emas" href="/kirim-hadiah/" data-en="Send a gift" data-en-href="/kirim-hadiah/?lang=en">Kirim hadiah</a>
+        <a class="tombol garis" href="/hadiah/contoh/" target="_blank" rel="noopener" data-en="See a sample envelope" data-en-href="/hadiah/contoh/?lang=en">Lihat contoh amplop</a>
       </div>
     </div>
 
     <div class="tengah" style="margin-top:64px">
-      <div class="kecil-atas" style="color:var(--merah)" data-zh="已经有 Life Blueprint？">Sudah punya Life Blueprint?</div>
-      <h2 style="margin-top:12px;font-size:clamp(24px,3.4vw,32px)" data-zh="为您的电子书加内容">Tambahan untuk ebook kamu</h2>
+      <div class="kecil-atas" style="color:var(--merah)" data-en="Already have a Life Blueprint?" data-zh="已经有 Life Blueprint？">Sudah punya Life Blueprint?</div>
+      <h2 style="margin-top:12px;font-size:clamp(24px,3.4vw,32px)" data-en="Add-ons for your ebook" data-zh="为您的电子书加内容">Tambahan untuk ebook kamu</h2>
       <div class="garis-emas"></div>
     </div>
     <div class="harga dua-kolom">
       <div class="paket">
-        <div class="label" data-zh="加购">Add-on</div>
-        <h3 data-zh="追加专题">Topik tambahan</h3>
-        <div class="rp" style="font-size:26px" data-zh="+1 个专题 Rp150.000">+1 topik Rp150.000</div>
+        <div class="label" data-en="Add-on" data-zh="加购">Add-on</div>
+        <h3 data-en="Extra topics" data-zh="追加专题">Topik tambahan</h3>
+        <div class="rp" style="font-size:26px" data-en="+1 topic Rp150,000" data-zh="+1 个专题 Rp150.000">+1 topik Rp150.000</div>
         <ul>
-          <li data-zh="+2 个专题 Rp250.000 · +3 个专题 Rp300.000">+2 topik Rp250.000 · +3 topik Rp300.000</li>
-          <li data-zh="根据您电子书里的命盘撰写新章节，再把完整电子书重新寄给您">Bab baru ditulis dari chart di ebook kamu, lalu ebook lengkapnya dikirim ulang</li>
-          <li data-zh="使用与您原本电子书相同的语言">Ditulis dalam bahasa yang sama dengan ebook kamu</li>
+          <li data-en="+2 topics Rp250,000 · +3 topics Rp300,000" data-zh="+2 个专题 Rp250.000 · +3 个专题 Rp300.000">+2 topik Rp250.000 · +3 topik Rp300.000</li>
+          <li data-en="New chapters written from the chart in your ebook, then the full ebook is sent again" data-zh="根据您电子书里的命盘撰写新章节，再把完整电子书重新寄给您">Bab baru ditulis dari chart di ebook kamu, lalu ebook lengkapnya dikirim ulang</li>
+          <li data-en="Written in the same language as your ebook" data-zh="使用与您原本电子书相同的语言">Ditulis dalam bahasa yang sama dengan ebook kamu</li>
         </ul>
-        <a class="tombol gelap" href="https://lynk.id/zenhelmina/zx8l6qwmye1l" target="_blank" rel="noopener" data-zh="追加专题" data-zh-href="https://lynk.id/zenhelmina/v5e1082we52q">Tambah topik</a>
+        <a class="tombol gelap" href="https://lynk.id/zenhelmina/zx8l6qwmye1l" target="_blank" rel="noopener" data-en="Add topics" data-zh="追加专题" data-zh-href="https://lynk.id/zenhelmina/v5e1082we52q">Tambah topik</a>
       </div>
       <div class="paket">
         <div class="label han" style="letter-spacing:.1em">中文版</div>
-        <h3 data-zh="把已有的电子书改成中文版">Versi Mandarin ebook kamu</h3>
+        <h3 data-en="Your ebook in Chinese" data-zh="把已有的电子书改成中文版">Versi Mandarin ebook kamu</h3>
         <div class="rp" style="font-size:26px">Rp250.000</div>
         <ul>
-          <li data-zh="把您已有的电子书（印尼文或英文）改写成简体中文">Ebook yang sudah kamu punya, ditulis ulang dalam huruf Mandarin sederhana (<span class="han">简体</span>)</li>
-          <li data-zh="使用同一张命盘，无需重新填写出生资料">Pakai chart yang sama, tanpa isi form data lahir lagi</li>
-          <li data-zh="请使用当初购买电子书时的同一个邮箱付款">Bayar pakai email yang sama seperti waktu beli ebook</li>
+          <li data-en="The ebook you already have, rewritten in Simplified Chinese (&lt;span class=&quot;han&quot;&gt;简体&lt;/span&gt;)" data-zh="把您已有的电子书（印尼文或英文）改写成简体中文">Ebook yang sudah kamu punya, ditulis ulang dalam huruf Mandarin sederhana (<span class="han">简体</span>)</li>
+          <li data-en="Uses the same chart, no need to fill in the birth form again" data-zh="使用同一张命盘，无需重新填写出生资料">Pakai chart yang sama, tanpa isi form data lahir lagi</li>
+          <li data-en="Pay with the same email you used to buy the ebook" data-zh="请使用当初购买电子书时的同一个邮箱付款">Bayar pakai email yang sama seperti waktu beli ebook</li>
         </ul>
-        <a class="tombol gelap" href="https://lynk.id/zenhelmina/zqerm60xlr8g" target="_blank" rel="noopener" data-zh="升级中文版">Upgrade ke 中文版</a>
+        <a class="tombol gelap" href="https://lynk.id/zenhelmina/zqerm60xlr8g" target="_blank" rel="noopener" data-en="Upgrade to 中文版" data-zh="升级中文版">Upgrade ke 中文版</a>
       </div>
     </div>
   </div>
@@ -373,11 +375,11 @@
 <section class="zh" data-hanya="id">
   <div class="isi dua">
     <div>
-      <div class="kecil-atas">Versi Mandarin</div>
+      <div class="kecil-atas" data-en="Chinese edition">Versi Mandarin</div>
       <h2 style="margin-top:12px"><span class="han">紫微斗数 · 人生蓝图</span><br>Life Blueprint <span class="han">中文版</span></h2>
       <div class="garis-emas"></div>
       <p class="han" style="font-size:17px;color:#fff">根据您的出生日期、时间与出生城市，以真太阳时排出紫微斗数命盘，写成一本专属于您的电子书。</p>
-      <p>Bisa dipesan anaknya untuk orang tua: form boleh diisi dalam bahasa Indonesia, ebook-nya tetap Mandarin.</p>
+      <p data-en="Children can order it for their parents: the form can be filled in Indonesian, the ebook is still in Chinese.">Bisa dipesan anaknya untuk orang tua: form boleh diisi dalam bahasa Indonesia, ebook-nya tetap Mandarin.</p>
     </div>
     <div class="tumpuk">
       <img src="gambar/bab1.jpg" alt="第一章 人生总览" loading="lazy" width="360" height="511">
@@ -390,33 +392,33 @@
 <section id="faq">
   <div class="isi">
     <div class="tengah">
-      <div class="kecil-atas" style="color:var(--merah)" data-zh="常见问题">Pertanyaan</div>
-      <h2 style="margin-top:12px" data-zh="大家常问的问题">Yang sering ditanya</h2>
+      <div class="kecil-atas" style="color:var(--merah)" data-en="Questions" data-zh="常见问题">Pertanyaan</div>
+      <h2 style="margin-top:12px" data-en="Frequently asked" data-zh="大家常问的问题">Yang sering ditanya</h2>
     </div>
     <div class="faq">
-      <details data-zh="&lt;summary&gt;这到底是什么？&lt;/summary&gt;&lt;p&gt;紫微斗数是来自中国的学问，根据出生日期、时间和城市，解读人生的十二个“宫位”，例如自我、事业、伴侣与财富。我们把它当作认识自己的地图，用来反思，而不是预测命运。&lt;/p&gt;"><summary>Ini sebenarnya apa?</summary><p>Zi Wei Dou Shu (<span class="han">紫微斗數</span>) adalah ilmu dari China yang membaca 12 “istana” kehidupan, seperti diri, karier, pasangan, dan keuangan, dari tanggal, jam, dan kota lahir. Kami memakainya sebagai peta diri untuk refleksi, bukan untuk menebak nasib.</p></details>
-      <details data-zh="&lt;summary&gt;中文版和印尼文 / 英文版有什么不同？&lt;/summary&gt;&lt;p&gt;内容完全相同，只是语言不同。中文版全书以简体中文撰写，寄给您的邮件和命盘也是中文。&lt;/p&gt;"><summary>Bedanya chart saja dan Life Blueprint?</summary><p>Chart saja: gambar chart lengkap plus prompt yang bisa kamu tanyakan sendiri ke AI. Life Blueprint: bacaannya sudah disusun khusus dari chart kamu jadi ebook 50+ halaman, plus topik yang dibahas lebih dalam. Tinggal baca.</p></details>
-      <details data-zh="&lt;summary&gt;不知道准确的出生时间&lt;/summary&gt;&lt;p&gt;没关系，在表格里选择“大概”。我们会寄给您一封邮件，教您找出最合适的时间，然后用同一个 Order ID 再填一次表格。&lt;/p&gt;"><summary>Saya nggak tahu jam lahir pasti</summary><p>Nggak apa-apa. Di form pilih “perkiraan”. Kamu akan dapat email berisi panduan mencari jam yang paling pas, lalu isi form lagi dengan Order ID yang sama.</p></details>
-      <details data-zh="&lt;summary&gt;为什么要问出生城市？&lt;/summary&gt;&lt;p&gt;因为出生证明上的时间不一定等于真太阳时，也就是按出生城市太阳位置计算的实际时间。命盘按这个城市计算，会更准确。&lt;/p&gt;"><summary>Kenapa kota lahir ditanya?</summary><p>Karena jam di akta belum tentu sama dengan solar time, yaitu jam asli menurut posisi matahari di kota lahirmu. Chart dihitung dari kota itu supaya lebih tepat.</p></details>
-      <details data-zh="&lt;summary&gt;可以帮别人订购吗？&lt;/summary&gt;&lt;p&gt;可以。在表格里填写要排命盘那个人的出生资料。如果是几个人，每人各填一次表格，使用同一个 Order ID。&lt;/p&gt;"><summary>Bisa dipesan untuk orang lain?</summary><p>Bisa. Isi form dengan data lahir orang yang dibuatkan chart. Untuk beberapa orang, isi form sekali per orang dengan Order ID yang sama.</p></details>
-      <details data-zh="&lt;summary&gt;还没收到邮件？&lt;/summary&gt;&lt;p&gt;请先检查垃圾邮件或推广邮件文件夹。如果还是没有，可以在 &lt;a href=&quot;https://zenhelmina.github.io/order-help/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Order Help&lt;/a&gt;（印尼文页面）查看订单状态或联系我们。&lt;/p&gt;"><summary>Email belum masuk?</summary><p>Cek folder Spam atau Promosi dulu. Kalau masih belum ada, cek status order atau kabari kami di <a href="https://zenhelmina.github.io/order-help/" target="_blank" rel="noopener">Order Help</a>.</p></details>
+      <details data-en="&lt;summary&gt;What is this, really?&lt;/summary&gt;&lt;p&gt;Zi Wei Dou Shu (&lt;span class=&quot;han&quot;&gt;紫微斗數&lt;/span&gt;) is a Chinese system that reads 12 “palaces” of life, such as self, career, partner and wealth, from your date, time and city of birth. We use it as a map of yourself for reflection, not to guess your fate.&lt;/p&gt;" data-zh="&lt;summary&gt;这到底是什么？&lt;/summary&gt;&lt;p&gt;紫微斗数是来自中国的学问，根据出生日期、时间和城市，解读人生的十二个“宫位”，例如自我、事业、伴侣与财富。我们把它当作认识自己的地图，用来反思，而不是预测命运。&lt;/p&gt;"><summary>Ini sebenarnya apa?</summary><p>Zi Wei Dou Shu (<span class="han">紫微斗數</span>) adalah ilmu dari China yang membaca 12 “istana” kehidupan, seperti diri, karier, pasangan, dan keuangan, dari tanggal, jam, dan kota lahir. Kami memakainya sebagai peta diri untuk refleksi, bukan untuk menebak nasib.</p></details>
+      <details data-en="&lt;summary&gt;Chart only vs Life Blueprint?&lt;/summary&gt;&lt;p&gt;Chart only: the full chart image plus a prompt you can ask an AI yourself. Life Blueprint: the reading is already written from your chart into a 50+ page ebook, plus deeper topics. Just read it.&lt;/p&gt;" data-zh="&lt;summary&gt;中文版和印尼文 / 英文版有什么不同？&lt;/summary&gt;&lt;p&gt;内容完全相同，只是语言不同。中文版全书以简体中文撰写，寄给您的邮件和命盘也是中文。&lt;/p&gt;"><summary>Bedanya chart saja dan Life Blueprint?</summary><p>Chart saja: gambar chart lengkap plus prompt yang bisa kamu tanyakan sendiri ke AI. Life Blueprint: bacaannya sudah disusun khusus dari chart kamu jadi ebook 50+ halaman, plus topik yang dibahas lebih dalam. Tinggal baca.</p></details>
+      <details data-en="&lt;summary&gt;I don’t know my exact birth time&lt;/summary&gt;&lt;p&gt;That’s okay. Choose “estimate” in the form. You will get an email with a guide to find the most likely time, then fill in the form again with the same Order ID.&lt;/p&gt;" data-zh="&lt;summary&gt;不知道准确的出生时间&lt;/summary&gt;&lt;p&gt;没关系，在表格里选择“大概”。我们会寄给您一封邮件，教您找出最合适的时间，然后用同一个 Order ID 再填一次表格。&lt;/p&gt;"><summary>Saya nggak tahu jam lahir pasti</summary><p>Nggak apa-apa. Di form pilih “perkiraan”. Kamu akan dapat email berisi panduan mencari jam yang paling pas, lalu isi form lagi dengan Order ID yang sama.</p></details>
+      <details data-en="&lt;summary&gt;Why do you ask for my birth city?&lt;/summary&gt;&lt;p&gt;Because the time on your birth certificate is not always the same as solar time, the real time based on the sun’s position over your birth city. The chart is calculated from that city to be more accurate.&lt;/p&gt;" data-zh="&lt;summary&gt;为什么要问出生城市？&lt;/summary&gt;&lt;p&gt;因为出生证明上的时间不一定等于真太阳时，也就是按出生城市太阳位置计算的实际时间。命盘按这个城市计算，会更准确。&lt;/p&gt;"><summary>Kenapa kota lahir ditanya?</summary><p>Karena jam di akta belum tentu sama dengan solar time, yaitu jam asli menurut posisi matahari di kota lahirmu. Chart dihitung dari kota itu supaya lebih tepat.</p></details>
+      <details data-en="&lt;summary&gt;Can I order for someone else?&lt;/summary&gt;&lt;p&gt;Yes. Fill in the form with the birth details of the person the chart is for. For several people, fill in the form once per person with the same Order ID.&lt;/p&gt;" data-zh="&lt;summary&gt;可以帮别人订购吗？&lt;/summary&gt;&lt;p&gt;可以。在表格里填写要排命盘那个人的出生资料。如果是几个人，每人各填一次表格，使用同一个 Order ID。&lt;/p&gt;"><summary>Bisa dipesan untuk orang lain?</summary><p>Bisa. Isi form dengan data lahir orang yang dibuatkan chart. Untuk beberapa orang, isi form sekali per orang dengan Order ID yang sama.</p></details>
+      <details data-en="&lt;summary&gt;Haven’t received the email?&lt;/summary&gt;&lt;p&gt;Check your Spam or Promotions folder first. If it’s still not there, check your order status or contact us at &lt;a href=&quot;https://zenhelmina.github.io/order-help/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Order Help&lt;/a&gt;.&lt;/p&gt;" data-zh="&lt;summary&gt;还没收到邮件？&lt;/summary&gt;&lt;p&gt;请先检查垃圾邮件或推广邮件文件夹。如果还是没有，可以在 &lt;a href=&quot;https://zenhelmina.github.io/order-help/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Order Help&lt;/a&gt;（印尼文页面）查看订单状态或联系我们。&lt;/p&gt;"><summary>Email belum masuk?</summary><p>Cek folder Spam atau Promosi dulu. Kalau masih belum ada, cek status order atau kabari kami di <a href="https://zenhelmina.github.io/order-help/" target="_blank" rel="noopener">Order Help</a>.</p></details>
     </div>
   </div>
 </section>
 
 <section class="penutup">
   <div class="isi">
-    <h2 data-zh="认识自己，而不是猜测命运">Kenali dirimu, bukan menebak nasib</h2>
-    <p data-zh="从您的出生日期与时间开始。">Mulai dari tanggal dan jam lahirmu.</p>
-    <a class="tombol emas" href="https://lynk.id/zenhelmina/jpw2lojp2k27" target="_blank" rel="noopener" data-zh="订购中文版" data-zh-href="https://lynk.id/zenhelmina/rleqo022my3p">Pesan Life Blueprint</a>
+    <h2 data-en="Know yourself, don’t guess your fate" data-zh="认识自己，而不是猜测命运">Kenali dirimu, bukan menebak nasib</h2>
+    <p data-en="Start from your birth date and time." data-zh="从您的出生日期与时间开始。">Mulai dari tanggal dan jam lahirmu.</p>
+    <a class="tombol emas" href="https://lynk.id/zenhelmina/jpw2lojp2k27" target="_blank" rel="noopener" data-en="Order Life Blueprint" data-zh="订购中文版" data-zh-href="https://lynk.id/zenhelmina/rleqo022my3p">Pesan Life Blueprint</a>
   </div>
 </section>
 
 <footer><div class="isi">
-  <div data-zh="© 2026 Bukan Ramalan · 紫微斗数 · by @zenhelmina">© 2026 Bukan Ramalan · Zi Wei Dou Shu · by @zenhelmina</div>
+  <div data-en="© 2026 Bukan Ramalan · Zi Wei Dou Shu · by @zenhelmina" data-zh="© 2026 Bukan Ramalan · 紫微斗数 · by @zenhelmina">© 2026 Bukan Ramalan · Zi Wei Dou Shu · by @zenhelmina</div>
   <nav>
-    <a href="https://zenhelmina.github.io/order-help/order/" data-zh="出生资料表格" data-zh-href="https://zenhelmina.github.io/order-help/order/?lang=zh">Form data lahir</a>
-    <a href="https://zenhelmina.github.io/order-help/topik/" data-zh="追加专题表格" data-zh-href="https://zenhelmina.github.io/order-help/topik/?lang=zh">Topik tambahan</a>
+    <a href="https://zenhelmina.github.io/order-help/order/" data-en="Birth details form" data-zh="出生资料表格" data-zh-href="https://zenhelmina.github.io/order-help/order/?lang=zh">Form data lahir</a>
+    <a href="https://zenhelmina.github.io/order-help/topik/" data-en="Extra topics form" data-zh="追加专题表格" data-zh-href="https://zenhelmina.github.io/order-help/topik/?lang=zh">Topik tambahan</a>
     <a href="https://zenhelmina.github.io/order-help/">Order Help</a>
     <a href="https://www.instagram.com/bukanramalan.id/" target="_blank" rel="noopener">Instagram</a>
   </nav>
@@ -424,16 +426,18 @@
 
 <script>
 (function () {
-  var JUDUL = { id: document.title, zh: 'Bukan Ramalan · Life Blueprint 紫微斗数人生蓝图' };
-  var atr = [['data-zh', 'innerHTML'], ['data-zh-href', 'href'], ['data-zh-src', 'src'], ['data-zh-alt', 'alt']];
+  var JUDUL = { id: document.title, en: 'Bukan Ramalan · Life Blueprint from your Zi Wei Dou Shu chart', zh: 'Bukan Ramalan · Life Blueprint 紫微斗数人生蓝图' };
+  var SIFAT = [['', 'innerHTML'], ['-href', 'href'], ['-src', 'src'], ['-alt', 'alt']];
+  var BAHASA = ['id', 'en', 'zh'];
   function pasang(lang) {
     document.documentElement.lang = lang;
     document.title = JUDUL[lang];
-    atr.forEach(function (a) {
-      var nama = a[0], prop = a[1], simpan = nama + '-id';
-      document.querySelectorAll('[' + nama + ']').forEach(function (el) {
+    SIFAT.forEach(function (s) {
+      var suf = s[0], prop = s[1], simpan = 'data-asli' + suf;
+      document.querySelectorAll('[data-zh' + suf + '], [data-en' + suf + ']').forEach(function (el) {
         if (!el.hasAttribute(simpan)) el.setAttribute(simpan, prop === 'innerHTML' ? el.innerHTML : el.getAttribute(prop));
-        var nilai = lang === 'zh' ? el.getAttribute(nama) : el.getAttribute(simpan);
+        var nilai = lang === 'id' ? null : el.getAttribute('data-' + lang + suf);
+        if (nilai === null) nilai = el.getAttribute(simpan);
         if (prop === 'innerHTML') el.innerHTML = nilai; else el.setAttribute(prop, nilai);
       });
     });
@@ -450,15 +454,16 @@
     b.addEventListener('click', function () {
       pasang(b.dataset.lang);
       var u = new URL(location.href);
-      if (b.dataset.lang === 'zh') u.searchParams.set('lang', 'zh'); else u.searchParams.delete('lang');
+      if (b.dataset.lang === 'id') u.searchParams.delete('lang'); else u.searchParams.set('lang', b.dataset.lang);
       history.replaceState(null, '', u);
     });
   });
+  // Bawaan Indonesia. English hanya lewat tombol / ?lang=en (banyak HP Indonesia berbahasa Inggris).
   var q = new URLSearchParams(location.search).get('lang'), awal = 'id';
-  if (q === 'zh' || q === 'id') awal = q;
+  if (BAHASA.indexOf(q) >= 0) awal = q;
   else { try { awal = localStorage.getItem('br_lang') || ''; } catch (e) { awal = ''; }
-         if (!awal) awal = /^zh/i.test(navigator.language || '') ? 'zh' : 'id'; }
-  if (awal === 'zh') pasang('zh');
+         if (BAHASA.indexOf(awal) < 0) awal = /^zh/i.test(navigator.language || '') ? 'zh' : 'id'; }
+  if (awal !== 'id') pasang(awal);
 })();
 </script>
 

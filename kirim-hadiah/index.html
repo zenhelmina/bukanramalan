@@ -341,11 +341,12 @@
     return '../hadiah/?' + p.toString();
   }
 
-  // Harga sama dengan beli biasa. 中文版: paket Rp750rb (add-on topik sama).
+  // Harga sama dengan beli biasa. Promo akhir tahun sampai 31 Des 2026: Rp399rb (中文版 Rp599rb); setelah itu Rp500rb / Rp750rb. Add-on topik sama.
   var TAMBAH = { 1: 0, 2: 100000, 3: 200000, 4: 250000 };
   function rupiah(x) { return 'Rp' + x.toLocaleString('id-ID'); }
   function hitungTotal() {
-    var t = +nilai('t'), dasar = nilai('lang') === 'zh' ? 750000 : 500000;
+    var t = +nilai('t'), promo = Date.now() < Date.parse('2027-01-01T00:00:00+07:00'),
+        dasar = nilai('lang') === 'zh' ? (promo ? 599000 : 750000) : (promo ? 399000 : 500000);
     $('total').textContent = rupiah(dasar + TAMBAH[t]);
     $('info-total').textContent = 'Di halaman pembayaran, pilih add-on yang sama: ' +
       (t === 1 ? '1 topik (tanpa add-on).' : t + ' topik.');

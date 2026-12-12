@@ -41,10 +41,36 @@
   }
   /* Natal & Tahun Baru: hijau tua + emas + merah segel */
   html[data-o="natal"] {
-    --a-belakang: #173a2c; --a-depan: #1f4d3a; --a-tutup: #1b4433; --a-lipat: rgba(214,178,106,.22);
-    --a-tinta: #f6efe2; --a-pudar: #d6b26a;
+    --a-belakang: #531017; --a-depan: #6E181E; --a-tutup: #5f1419; --a-lipat: rgba(255,215,140,.28);
+    --a-tinta: #fff4dc; --a-pudar: #f2d58e;
     --k1: var(--emas); --k2: #ffffff;
+    --s-terang: #e0474c; --s-warna: #6E181E; --s-gelap: #6d0d12; --s-teks: #ffe9b8;
   }
+  /* Natal festive (2026-12-12): latar hijau pinus + glow merah, lampu hias, pita merah, bingkai tongkat permen.
+     Warna dibatasi: merah, hijau pinus, emas, krem (tanpa pelangi). */
+  html[data-o="natal"] body { background: radial-gradient(ellipse 120% 60% at 50% 0%, #6E181E 0%, #1b4a36 45%, #0e2a1f 100%); }
+  html[data-o="natal"] body::before {
+    content: ""; position: fixed; left: 0; right: 0; top: 0; height: 44px; z-index: 2; pointer-events: none;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='44'><path d='M0 6 Q30 26 60 6 T120 6' fill='none' stroke='%23d6b26a' stroke-width='1.6'/><g><circle cx='15' cy='17' r='5.5' fill='%23e0474c'/><circle cx='45' cy='17' r='5.5' fill='%23ecd9ad'/><circle cx='75' cy='17' r='5.5' fill='%2335a06b'/><circle cx='105' cy='17' r='5.5' fill='%23e0474c'/></g></svg>") repeat-x top left / 120px 44px;
+    filter: drop-shadow(0 0 5px rgba(255,214,140,.55));
+  }
+  html[data-o="natal"] .merek { color: #f2d58e; }
+  html[data-o="natal"] .ajakan { color: #fff4dc; text-shadow: 0 2px 14px rgba(0,0,0,.45); }
+  html[data-o="natal"] .amplop::before, html[data-o="natal"] .amplop::after { /* pita merah silang */
+    content: ""; position: absolute; z-index: 4; pointer-events: none; background: linear-gradient(90deg, #a98a4a, #D4B06A 50%, #a98a4a);
+    transition: opacity .3s;
+  }
+  html[data-o="natal"] .amplop::before { left: 43%; width: 14%; top: 0; bottom: 40%; }
+  html[data-o="natal"] .amplop::after { top: 37%; height: 14%; left: 0; right: 0; background: linear-gradient(180deg, #a98a4a, #D4B06A 50%, #a98a4a); }
+  html[data-o="natal"] .amplop.buka::before, html[data-o="natal"] .amplop.buka::after { opacity: 0; }
+  html[data-o="natal"] .segel { top: 44%; background: radial-gradient(circle at 35% 30%, #2f8a5d, #1f5f40 55%, #123b28); box-shadow: 0 0 0 3px #fff4dc, 0 3px 10px rgba(0,0,0,.4); font-size: 26px; color: #f2d58e; }
+  html[data-o="natal"] .segel::before { background: #1f5f40; }
+  html[data-o="natal"] .surat { background: #fffaf0; box-shadow: 0 24px 50px rgba(0,0,0,.5), 0 0 0 3px #6E181E; }
+  html[data-o="natal"] .surat-dalam { border: 5px solid transparent; border-image: repeating-linear-gradient(45deg, #6E181E 0 9px, #fffaf0 9px 18px) 5; border-radius: 0; }
+  html[data-o="natal"] .kop::before { content: "❄ ✦ ❄"; display: block; color: #1f6a47; letter-spacing: .5em; font-size: 15px; margin-bottom: 8px; }
+  html[data-o="natal"] .kop .merek { color: #6E181E; }
+  html[data-o="natal"] .ttd b { color: #6E181E; }
+  html[data-o="natal"] .tiket { background: #14352a; }
   /* Imlek: merah angpao + emas */
   html[data-o="imlek"] {
     --a-belakang: #8f1d17; --a-depan: #b3261e; --a-tutup: #a52219; --a-lipat: rgba(255,215,140,.25);
@@ -441,7 +467,7 @@ function mulaiAmplop(q) {
     $('segel').textContent = ACARA[o].segel;
     $('t-ajakan').textContent = ACARA[o][lang];
     if (o === 'natal') {
-      for (var j = 0; j < 36; j++) {
+      for (var j = 0; j < 70; j++) {
         var sj = document.createElement('i'); sj.className = 'salju';
         var u = 2 + Math.random() * 3;
         sj.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + u + 'px;height:' + u + 'px;animation-duration:' + (7 + Math.random() * 8) + 's;animation-delay:-' + (Math.random() * 12) + 's;--geser:' + (Math.random() * 60 - 30) + 'px';

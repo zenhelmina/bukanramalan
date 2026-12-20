@@ -46,6 +46,7 @@
   .ca-klasik { background: #f3e9d6; } .ca-klasik::after { background: #9b2b1f; color: #f3d9c9; }
   .ca-ultah { background: #f4dfda; } .ca-ultah::after { background: #c9a058; color: #fff7e6; }
   .ca-natal { background: #6E181E; } .ca-natal::after { background: #1f5f40; color: #ecd9ad; }
+  .ca-hariibu { background: #fbe4e6; } .ca-hariibu::after { background: #c4566e; color: #fff4f2; }
   .ca-imlek { background: #b3261e; } .ca-imlek::after { background: #d1a44c; color: #8f1d17; }
 
   .bahasa { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -157,6 +158,7 @@
           <div class="pilih"><input type="radio" name="o" id="o-klasik" value="" checked><label for="o-klasik"><i class="contoh-amplop ca-klasik" data-segel="紫"></i>Klasik</label></div>
           <div class="pilih"><input type="radio" name="o" id="o-ultah" value="ultah"><label for="o-ultah"><i class="contoh-amplop ca-ultah" data-segel="壽"></i>Ulang tahun</label></div>
           <div class="pilih"><input type="radio" name="o" id="o-natal" value="natal"><label for="o-natal"><i class="contoh-amplop ca-natal" data-segel="✦"></i>Natal &amp; Tahun Baru</label></div>
+          <div class="pilih"><input type="radio" name="o" id="o-hariibu" value="hariibu"><label for="o-hariibu"><i class="contoh-amplop ca-hariibu" data-segel="❀"></i>Hari Ibu</label></div>
           <div class="pilih"><input type="radio" name="o" id="o-imlek" value="imlek"><label for="o-imlek"><i class="contoh-amplop ca-imlek" data-segel="福"></i>Imlek</label></div>
         </div>
       </section>
@@ -261,6 +263,14 @@
            ['Thank you', 'Merry Christmas! Thank you for being part of my year. I hope next year is even better for you.']],
       zh: [['温暖', '圣诞快乐，新年快乐！送你一份小礼物，陪你回顾这一年，也迎接新的开始。'],
            ['感谢', '圣诞快乐！谢谢你陪我走过这一年，祝你明年更好。']]
+    },
+    hariibu: {
+      id: [['Hangat', 'Selamat Hari Ibu! Terima kasih sudah selalu ada. Ini hadiah kecil yang isinya tentang kamu, semoga suka.'],
+           ['Dari anak', 'Selamat Hari Ibu, Ma. Mama sudah banyak mengurus kami. Kali ini hadiahnya tentang Mama, supaya Mama makin kenal dan makin sayang sama diri sendiri.']],
+      en: [['Warm', "Happy Mother's Day! Thank you for always being there. A little gift that is all about you, I hope you like it."],
+           ['From a child', "Happy Mother's Day, Mom. You have taken care of us so much. This time the gift is about you, so you can know and love yourself even more."]],
+      zh: [['温暖', '母亲节快乐！谢谢您一直都在。这是一份关于您自己的小礼物，希望您喜欢。'],
+           ['子女', '母亲节快乐，妈妈。您为我们付出了太多。这次的礼物是关于您自己的，希望您更了解自己，也更爱自己。']]
     },
     imlek: {
       id: [['Hangat', 'Gong Xi Fa Cai! Semoga tahun ini penuh rezeki, sehat selalu, dan makin kenal diri sendiri.'],

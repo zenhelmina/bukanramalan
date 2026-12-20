@@ -39,6 +39,13 @@
     --s-terang: #ecd08f; --s-warna: #c9a058; --s-gelap: #8f6a2c; --s-teks: #fff7e6;
     --k1: #e9a9a0; --k2: var(--emas);
   }
+  /* Hari Ibu (2026-12-19): pink susu + pink peony + burgundy + emas */
+  html[data-o="hariibu"] {
+    --a-belakang: #e9a9b5; --a-depan: #fbe4e6; --a-tutup: #f3c6cd; --a-lipat: rgba(160,60,84,.16);
+    --a-tinta: #6E181E; --a-pudar: #a0505e;
+    --s-terang: #e8909f; --s-warna: #c4566e; --s-gelap: #8f3248; --s-teks: #fff4f2;
+    --k1: #e8909f; --k2: #c9a24b;
+  }
   /* Natal & Tahun Baru: hijau tua + emas + merah segel */
   html[data-o="natal"] {
     --a-belakang: #531017; --a-depan: #6E181E; --a-tutup: #5f1419; --a-lipat: rgba(255,215,140,.28);
@@ -347,7 +354,7 @@ function mulaiAmplop(q) {
   var contoh = q.get('contoh') === '1';
   if (contoh) {
     var cl = (q.get('lang') || 'id').toLowerCase(); if (cl !== 'en' && cl !== 'zh') cl = 'id';
-    var co = (q.get('o') || 'ultah').toLowerCase(); if (['', 'ultah', 'natal', 'imlek', 'klasik'].indexOf(co) < 0) co = 'ultah';
+    var co = (q.get('o') || 'ultah').toLowerCase(); if (['', 'ultah', 'natal', 'imlek', 'hariibu', 'klasik'].indexOf(co) < 0) co = 'ultah';
     if (co === 'klasik') co = '';
     var PESAN_CONTOH = {
       '': { id: 'Terima kasih sudah jadi bagian penting di hidupku. Ini hadiah kecil dariku, semoga suka.',
@@ -359,6 +366,9 @@ function mulaiAmplop(q) {
       natal: { id: 'Selamat Natal dan Tahun Baru! Hadiah kecil buat nemenin kamu refleksi dan mulai tahun depan dengan lebih mantap.',
                en: 'Merry Christmas and Happy New Year! A little gift to keep you company as you reflect and step into the new year.',
                zh: '圣诞快乐，新年快乐！送你一份小礼物，陪你回顾这一年，也迎接新的开始。' },
+      hariibu: { id: 'Selamat Hari Ibu! Terima kasih sudah selalu ada. Ini hadiah kecil yang isinya tentang kamu, semoga suka.',
+               en: "Happy Mother's Day! Thank you for always being there. A little gift that is all about you, I hope you like it.",
+               zh: '母亲节快乐！谢谢您一直都在。这是一份关于您自己的小礼物，希望您喜欢。' },
       imlek: { id: 'Gong Xi Fa Cai! Semoga tahun ini penuh rezeki, sehat selalu, dan makin kenal diri sendiri.',
                en: 'Happy Lunar New Year! Wishing you good fortune, good health, and a deeper understanding of yourself.',
                zh: '新年快乐，恭喜发财！愿你新的一年福气满满，身体健康，也更了解自己。' }
@@ -370,13 +380,13 @@ function mulaiAmplop(q) {
     if (!q.get('t')) q.set('t', '1');
 
     var BAR = {
-      id: { judul: 'Ini contoh amplop', klasik: 'Klasik', ultah: 'Ulang tahun', natal: 'Natal', imlek: 'Imlek', cta: 'Buat untuk orang tersayang →' },
-      en: { judul: 'This is a sample envelope', klasik: 'Classic', ultah: 'Birthday', natal: 'Christmas', imlek: 'Lunar New Year', cta: 'Make one for someone →' },
-      zh: { judul: '这是信封示例', klasik: '经典', ultah: '生日', natal: '圣诞', imlek: '新年', cta: '为重要的人制作 →' }
+      id: { judul: 'Ini contoh amplop', klasik: 'Klasik', ultah: 'Ulang tahun', natal: 'Natal', imlek: 'Imlek', hariibu: 'Hari Ibu', cta: 'Buat untuk orang tersayang →' },
+      en: { judul: 'This is a sample envelope', klasik: 'Classic', ultah: 'Birthday', natal: 'Christmas', imlek: 'Lunar New Year', hariibu: "Mother's Day", cta: 'Make one for someone →' },
+      zh: { judul: '这是信封示例', klasik: '经典', ultah: '生日', natal: '圣诞', imlek: '新年', hariibu: '母亲节', cta: '为重要的人制作 →' }
     }[cl];
     var bar = document.createElement('nav'); bar.className = 'bar-contoh';
     var html = '<span class="bc-judul">' + BAR.judul + '</span><span class="bc-acara">';
-    [['ultah', 'ultah'], ['natal', 'natal'], ['imlek', 'imlek'], ['klasik', '']].forEach(function (a) {
+    [['hariibu', 'hariibu'], ['ultah', 'ultah'], ['natal', 'natal'], ['imlek', 'imlek'], ['klasik', '']].forEach(function (a) {
       var aktif = co === a[1];
       html += '<a href="?contoh=1&o=' + a[0] + (cl !== 'id' ? '&lang=' + cl : '') + '"' + (aktif ? ' aria-current="true"' : '') + '>' + BAR[a[0]] + '</a>';
     });
@@ -459,7 +469,8 @@ function mulaiAmplop(q) {
   var ACARA = {
     ultah: { segel: '壽', id: 'Selamat ulang tahun!', en: 'Happy birthday!', zh: '生日快乐！' },
     natal: { segel: '✦', id: 'Selamat Natal & Tahun Baru', en: 'Merry Christmas & Happy New Year', zh: '圣诞快乐，新年快乐' },
-    imlek: { segel: '福', id: 'Selamat Tahun Baru Imlek', en: 'Happy Lunar New Year', zh: '新年快乐' }
+    imlek: { segel: '福', id: 'Selamat Tahun Baru Imlek', en: 'Happy Lunar New Year', zh: '新年快乐' },
+    hariibu: { segel: '❀', id: 'Selamat Hari Ibu', en: "Happy Mother's Day", zh: '母亲节快乐' }
   };
   var o = (q.get('o') || '').toLowerCase();
   if (ACARA[o]) {
